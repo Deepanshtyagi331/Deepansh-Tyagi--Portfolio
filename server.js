@@ -23,6 +23,13 @@ const transporter = nodemailer.createTransport({
 // Contact form endpoint
 app.post('/api/contact', async (req, res) => {
   try {
+    console.log('Request body:', req.body);
+    console.log('Environment variables:', {
+      EMAIL_USER: process.env.EMAIL_USER ? 'set' : 'not set',
+      EMAIL_PASS: process.env.EMAIL_PASS ? 'set' : 'not set',
+      EMAIL_TO: process.env.EMAIL_TO ? 'set' : 'not set'
+    });
+
     const { name, email, subject, message } = req.body;
 
     // Validate input
