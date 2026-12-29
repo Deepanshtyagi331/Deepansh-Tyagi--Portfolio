@@ -25,7 +25,7 @@ export default function HeroSection() {
   return (
     <section
       id="home"
-      className="relative min-h-[700px] lg:min-h-[760px] flex flex-col justify-between overflow-hidden bg-[#10101B] text-white pt-20 pb-20"
+      className="relative min-h-screen min-h-[100svh] flex flex-col justify-between overflow-hidden bg-[#10101B] text-white pt-20 sm:pt-24 pb-12 sm:pb-16"
     >
       {/* Dramatic Mountain & Sunset Atmospheric Backdrop */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
@@ -48,10 +48,10 @@ export default function HeroSection() {
       </div>
 
       {/* Main Hero Content */}
-      <div className="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 lg:px-12 mt-2 lg:mt-4">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+      <div className="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 lg:px-12 my-auto py-2">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-6 items-center">
           {/* Left Column */}
-          <div className="lg:col-span-7 space-y-6">
+          <div className="lg:col-span-7 space-y-4 sm:space-y-5">
             {/* Frosted Availability + Venture Pill */}
             <motion.div
               initial={{ opacity: 0, y: 12 }}
@@ -74,7 +74,7 @@ export default function HeroSection() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.08 }}
-              className="text-4xl sm:text-5xl md:text-6xl lg:text-[66px] font-bold font-display leading-[1.05] tracking-tight text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)]"
+              className="text-4xl sm:text-5xl lg:text-[clamp(2.75rem,4.4vw,4rem)] font-bold font-display leading-[1.05] tracking-tight text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)]"
             >
               Crafting Digital
               <br />
@@ -153,9 +153,9 @@ export default function HeroSection() {
           </div>
 
           {/* Right Column: 3D Orbital Sculpture */}
-          <div className="lg:col-span-5 relative h-[340px] sm:h-[420px] lg:h-[480px] flex items-center justify-center overflow-visible">
+          <div className="lg:col-span-5 relative h-[290px] sm:h-[360px] lg:h-[min(440px,54vh)] flex items-center justify-center overflow-visible">
             {/* Ambient radial glow behind 3D sculpture */}
-            <div className="absolute w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-gradient-to-tr from-[#8B45F7]/30 via-[#A855F7]/15 to-[#FF8A3D]/25 blur-3xl pointer-events-none" />
+            <div className="absolute w-56 h-56 sm:w-72 sm:h-72 rounded-full bg-gradient-to-tr from-[#8B45F7]/30 via-[#A855F7]/15 to-[#FF8A3D]/25 blur-3xl pointer-events-none" />
 
             <HeroOrbital3D />
           </div>
@@ -163,7 +163,7 @@ export default function HeroSection() {
       </div>
 
       {/* Bottom Glassmorphic Quick-Bar: Scroll Indicator + Core Stack + Socials */}
-      <div className="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 lg:px-12 mt-6">
+      <div className="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 lg:px-12 mt-4">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 px-5 py-3 rounded-2xl bg-[#171426]/65 backdrop-blur-xl border border-white/10 shadow-lg">
           <button
             type="button"

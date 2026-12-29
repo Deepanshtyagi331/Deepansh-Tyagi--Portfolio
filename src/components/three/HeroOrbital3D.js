@@ -218,7 +218,7 @@ export default function HeroOrbital3D({ className = '' }) {
       {/* OUTER TECH PERSPECTIVE LAYER: Rotating Tech Nodes Ring */}
       <div
         style={{ animationPlayState: hoveredTech ? 'paused' : 'running' }}
-        className={`absolute z-30 w-[290px] h-[290px] sm:w-[364px] sm:h-[364px] rounded-full border border-dashed border-[#E9DCFF]/20 [--hero-r:145px] sm:[--hero-r:182px] pointer-events-none ${
+        className={`absolute z-30 w-[264px] h-[264px] sm:w-[330px] sm:h-[330px] rounded-full border border-dashed border-[#E9DCFF]/20 [--hero-r:132px] sm:[--hero-r:165px] pointer-events-none ${
           prefersReducedMotion ? '' : 'animate-orbit-cw [animation-duration:30s]'
         }`}
       >
@@ -227,7 +227,7 @@ export default function HeroOrbital3D({ className = '' }) {
           return (
             <div
               key={node.name}
-              className="absolute top-1/2 left-1/2 -ml-4.5 -mt-4.5 sm:-ml-5 sm:-mt-5 pointer-events-auto"
+              className="absolute top-1/2 left-1/2 -ml-[18px] -mt-[18px] sm:-ml-5 sm:-mt-5 pointer-events-auto"
               style={{
                 transform: `rotate(${node.angle}deg) translateX(var(--hero-r)) rotate(-${node.angle}deg)`,
               }}

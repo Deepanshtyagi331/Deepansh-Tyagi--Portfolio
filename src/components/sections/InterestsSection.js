@@ -104,7 +104,9 @@ export default function InterestsSection() {
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.45, delay: idx * 0.06 }}
                 whileHover={{ y: -5 }}
-                className="rounded-2xl bg-[#171426]/80 backdrop-blur-md border border-white/15 hover:border-[#8B45F7]/60 p-4 flex flex-col items-center text-center gap-3 shadow-card-dark transition-all"
+                className={`rounded-2xl bg-[#171426]/80 backdrop-blur-md border border-white/15 hover:border-[#8B45F7]/60 p-4 flex flex-col items-center text-center gap-3 shadow-card-dark transition-all ${
+                  idx === INTERESTS.length - 1 ? 'col-span-2 sm:col-span-1' : ''
+                }`}
               >
                 <div className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center shadow-inner">
                   {interestIcons[item.id]}

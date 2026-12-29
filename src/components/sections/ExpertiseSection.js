@@ -117,7 +117,7 @@ export default function ExpertiseSection() {
                 return (
                   <div
                     key={node.name}
-                    className="absolute top-1/2 left-1/2 -ml-5 -mt-5 sm:-ml-5.5 sm:-mt-5.5 pointer-events-auto"
+                    className="absolute top-1/2 left-1/2 -ml-5 -mt-5 sm:-ml-[22px] sm:-mt-[22px] pointer-events-auto"
                     style={{
                       transform: `rotate(${node.angle}deg) translateX(var(--orbit-r)) rotate(-${node.angle}deg)`,
                     }}
@@ -149,7 +149,7 @@ export default function ExpertiseSection() {
                 return (
                   <div
                     key={node.name}
-                    className="absolute top-1/2 left-1/2 -ml-4.5 -mt-4.5 sm:-ml-5 sm:-mt-5 pointer-events-auto"
+                    className="absolute top-1/2 left-1/2 -ml-[18px] -mt-[18px] sm:-ml-5 sm:-mt-5 pointer-events-auto"
                     style={{
                       transform: `rotate(${node.angle}deg) translateX(var(--orbit-r)) rotate(-${node.angle}deg)`,
                     }}
