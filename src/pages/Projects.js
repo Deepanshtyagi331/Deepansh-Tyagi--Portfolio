@@ -10,54 +10,82 @@ const Projects = () => {
   const projects = [
     {
       id: 1,
-      title: "Urban-Hub (E-Commerce Website)",
-      category: "Full-Stack E-Commerce",
-      tech: ["React", "Node.js", "MongoDB", "Express"],
-      description: "Full-stack e-commerce platform built using React, Node.js, and MongoDB, featuring secure APIs, dynamic UI, and efficient data management.",
+      title: "Yatra Expertz — Travel Booking Platform",
+      category: "Full-Stack Platform",
+      tech: ["React", "Node.js", "REST APIs", "Third-Party Integrations"],
+      description: "Contributed to a full-stack travel platform with service discovery and booking/enquiry journeys across travel categories including flights, cabs, trains, buses, and stays/properties. Worked on responsive user-facing flows, backend integration, booking-related features, and platform functionality.",
       features: [
-        "Secure API implementation",
-        "Dynamic user interface",
-        "Efficient data management",
-        "MongoDB integration",
-        "Modern React frontend"
+        "Service discovery and booking/enquiry journeys",
+        "Flights, cabs, trains, buses, and stays/properties categories",
+        "Responsive user-facing flows",
+        "Backend integration and booking-related features"
       ],
-      github: "https://github.com/Deepanshtyagi331/urban-hub",
-      demo: "https://urban-hub-frontendu.vercel.app/",
+      github: "#",
+      demo: "https://yatraexpertz.com",
       icon: <FaReact className="text-2xl" />
     },
     {
       id: 2,
-      title: "BharatroniX (E-Commerce Website)",
-      category: "Backend Architecture",
-      tech: ["Node.js", "Express", "MongoDB", "E-commerce"],
-      description: "Complete backend architecture for BharatroniX, supporting scalable ecommerce operations for electronic components and hardware products.",
+      title: "Dream Byte CRM — Business CRM",
+      category: "Full-Stack CRM",
+      tech: ["Node.js", "React", "MongoDB", "Role-Based Access Control"],
+      description: "Built a full-stack internal CRM for team operations, with modules for lead management, data collection, employee and role/permission management, attendance and leave requests, inquiries/internal requests, and finance workflows such as quotations, invoices, and payments. Includes dashboards and production deployment.",
       features: [
-        "Scalable backend architecture",
-        "Ecommerce operations support",
-        "Electronic components platform",
-        "Hardware products management",
-        "API development"
+        "Lead management and data collection modules",
+        "Employee and role/permission management",
+        "Attendance, leave requests, and internal inquiries",
+        "Finance workflows: quotations, invoices, and payments",
+        "Dashboards and production deployment"
       ],
-      github: "https://github.com/Deepanshtyagi331/bharatronix-backend",
-      demo: "https://www.bharatronix.com",
+      github: "#",
+      demo: "https://crm-v2.dreambytesolution.com",
       icon: <FaNodeJs className="text-2xl" />
     },
     {
       id: 3,
-      title: "MERN Stack Blog Platform",
-      category: "Full-Stack Application",
-      tech: ["React", "Node.js", "Express", "MongoDB", "Auth"],
-      description: "Dynamic Blog Management Platform enabling users to create, edit, and comment on posts with real-time updates. Features role-based access control and SEO-friendly routing.",
+      title: "BharatroniX — E-Commerce Platform",
+      category: "Backend Architecture",
+      tech: ["Node.js", "Express", "MongoDB", "REST APIs"],
+      description: "Developed and implemented the backend architecture supporting online operations for electronic components and hardware products.",
       features: [
-        "User authentication system",
-        "Role-based access control",
-        "Real-time blog updates",
-        "SEO-friendly routing",
-        "Content management system"
+        "Scalable backend architecture",
+        "E-commerce operations support",
+        "Electronic components and hardware products",
+        "REST API development"
       ],
-      github: "https://github.com/Deepanshtyagi331/blog-platform",
-      demo: "#",
+      github: "#",
+      demo: "https://www.bharatronix.com",
       icon: <FaDatabase className="text-2xl" />
+    },
+    {
+      id: 4,
+      title: "TriviLabs — AI-Powered Digital Solutions",
+      category: "AI-Powered Digital Solutions",
+      tech: ["Next.js", "TypeScript", "AI Solutions"],
+      description: "AI-focused digital solutions and modern software development.",
+      features: [
+        "AI-focused digital solutions",
+        "Modern software development",
+        "Scalable web architecture"
+      ],
+      github: "#",
+      demo: "https://trivilabs.in",
+      icon: <FaReact className="text-2xl" />
+    },
+    {
+      id: 5,
+      title: "AYM Yoga — Wellness & Digital Experience",
+      category: "Wellness & Digital Experience",
+      tech: ["React", "Tailwind CSS", "Responsive UI"],
+      description: "Premium yoga and wellness digital experience.",
+      features: [
+        "Serene, wellness-focused user interface",
+        "Responsive program discovery layout",
+        "Modern editorial visual hierarchy"
+      ],
+      github: "#",
+      demo: "#",
+      icon: <FaReact className="text-2xl" />
     }
   ];
 
@@ -154,17 +182,19 @@ const Projects = () => {
               {/* Actions Footer */}
               <div className="px-7 py-5 bg-gray-50 dark:bg-white/[0.02] border-t border-gray-100 dark:border-white/5 flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <motion.a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    whileHover={{ scale: 1.1, y: -1 }}
-                    whileTap={{ scale: 0.95 }}
-                    className="w-9 h-9 rounded-full bg-white dark:bg-white/10 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:text-white hover:bg-black dark:hover:bg-white/20 transition-all border border-gray-200 dark:border-white/10 shadow-sm"
-                    aria-label="View on GitHub"
-                  >
-                    <FaGithub className="text-sm" />
-                  </motion.a>
+                  {project.github !== '#' && (
+                    <motion.a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      whileHover={{ scale: 1.1, y: -1 }}
+                      whileTap={{ scale: 0.95 }}
+                      className="w-9 h-9 rounded-full bg-white dark:bg-white/10 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:text-white hover:bg-black dark:hover:bg-white/20 transition-all border border-gray-200 dark:border-white/10 shadow-sm"
+                      aria-label="View on GitHub"
+                    >
+                      <FaGithub className="text-sm" />
+                    </motion.a>
+                  )}
 
                   {project.demo !== '#' && (
                     <motion.a

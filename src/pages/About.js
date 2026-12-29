@@ -24,7 +24,7 @@ const About = () => {
             Transforming Data into Scalable Solutions
           </h1>
           <p className="text-base sm:text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed">
-            Detail-oriented professional with a strong foundation in data analytics and backend development, passionate about transforming raw data into actionable insights and building robust, scalable systems.
+            Full-Stack Engineer, Co-Founder at TriviLabs, and AI Enthusiast building production-ready web applications and AI-powered digital solutions.
           </p>
         </motion.div>
 
@@ -48,7 +48,7 @@ const About = () => {
                 Deepansh Tyagi
               </h2>
               <p className="text-sm font-medium text-amber-500">
-                Full-Stack Developer & Data Analyst
+                Full-Stack Engineer &amp; Co-Founder at TriviLabs
               </p>
             </div>
 
@@ -81,13 +81,10 @@ const About = () => {
                 Who I Am
               </h3>
               <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed">
-                I'm a passionate Full-Stack Developer & Data Analyst with a strong foundation in building 
-                intelligent systems and scalable web applications. My expertise spans from developing machine learning 
-                models to architecting robust backend systems that power modern applications.
-              </p>
-              <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed mt-3">
-                I specialize in creating AI-powered solutions that solve real-world problems, with a particular 
-                focus on natural language processing, computer vision, and data analytics.
+                I'm a Full-Stack Engineer building production-ready software and Co-Founder at TriviLabs, 
+                an AI-powered technology venture delivering intelligent digital solutions, automation, 
+                and custom software. Skilled in JavaScript/TypeScript, Node.js, React, Next.js, Python, 
+                and AI/ML, with a focus on turning ambitious ideas into reliable products.
               </p>
             </div>
 
@@ -99,19 +96,19 @@ const About = () => {
               <ul className="space-y-3 text-sm sm:text-base text-gray-600 dark:text-gray-400">
                 <li className="flex items-start gap-3">
                   <span className="text-amber-500 font-bold">▸</span>
-                  <span>Develop AI/ML models for real-world applications</span>
+                  <span>Develop and maintain full-stack web applications and internal platforms</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="text-amber-500 font-bold">▸</span>
-                  <span>Build scalable REST APIs and backend architectures</span>
+                  <span>Build and integrate RESTful APIs, authentication, and database-driven modules</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="text-amber-500 font-bold">▸</span>
-                  <span>Create interactive data visualizations and analytics dashboards</span>
+                  <span>Create data analysis pipelines, visualizations, and analytics dashboards</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="text-amber-500 font-bold">▸</span>
-                  <span>Develop modern full-stack web applications with high performance</span>
+                  <span>Contribute to deployment, production maintenance, and third-party integrations</span>
                 </li>
               </ul>
             </div>
@@ -123,10 +120,10 @@ const About = () => {
               </h3>
               <div>
                 <h4 className="font-semibold text-gray-900 dark:text-white text-base">
-                  Bachelor of Technology in Computer Science & Engineering
+                  B.Tech in Computer Science Engineering (Artificial Intelligence and Machine Learning)
                 </h4>
                 <p className="text-sm text-gray-600 dark:text-gray-400 mt-0.5">
-                  2022 - 2026
+                  NITRA Technical Campus, Ghaziabad · 2022 - 2026
                 </p>
               </div>
             </div>

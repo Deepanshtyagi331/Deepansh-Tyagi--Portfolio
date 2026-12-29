@@ -9,7 +9,7 @@ const Education = () => {
       degree: "B.Tech in Computer Science Engineering",
       specialization: "Artificial Intelligence and Machine Learning",
       institution: "NITRA Technical Campus, Ghaziabad",
-      period: "Nov 2022 - Ongoing",
+      period: "2022 - 2026",
       type: "undergraduate",
       achievements: [
         "Specializing in AI/ML with focus on practical applications",

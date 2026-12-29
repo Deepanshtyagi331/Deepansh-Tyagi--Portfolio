@@ -6,34 +6,75 @@ import PageBackground3D from '../components/common/PageBackground3D';
 const Experience = () => {
   const experiences = [
     {
-      title: "Back-End Developer",
+      title: "Co-Founder",
+      company: "TriviLabs",
+      location: "AI-Powered Technology Venture",
+      type: "Co-Founder",
+      period: "Venture Leadership",
+      description: "Co-founding and building an AI-powered technology venture focused on delivering intelligent digital solutions, software development, automation, and emerging AI technologies.",
+      achievements: [
+        "AI-powered digital solutions and AI/ML applications",
+        "Chatbots, AI agents, and AI testing and automation",
+        "Custom software and web development",
+        "Product innovation, business development, technology strategy, and solution delivery"
+      ],
+      technologies: ["AI/ML", "Chatbots & AI Agents", "Automation", "Custom Software", "Web Development"]
+    },
+    {
+      title: "Full-Stack Engineer",
+      company: "Dream Byte Solutions Pvt. Ltd.",
+      location: "On-site",
+      type: "Full Time",
+      period: "Nov 2026 - Present",
+      description: "Develop and maintain full-stack business applications, including an internal CRM platform. Build and integrate frontend interfaces, backend APIs, authentication, database-driven modules, and administrative workflows; contribute to deployment and production maintenance.",
+      achievements: [
+        "Developed a full-stack internal CRM platform for team operations",
+        "Built and integrated frontend interfaces with backend APIs and authentication",
+        "Contributed to deployment and production maintenance",
+        "Implemented database-driven modules and administrative workflows"
+      ],
+      technologies: ["Node.js", "React", "REST APIs", "Authentication", "MongoDB", "Admin Dashboards"]
+    },
+    {
+      title: "Full-Stack Developer",
+      company: "Expertz Solutions",
+      location: "On-site",
+      type: "Full Time",
+      period: "Aug 2026 - Nov 2026",
+      description: "Developed and maintained full-stack applications using Node.js, TypeScript, Next.js, and MongoDB. Built REST APIs, admin dashboards, and database-driven features, integrating frontend and backend systems.",
+      achievements: [
+        "Developed and maintained full-stack applications with Node.js, TypeScript, and Next.js",
+        "Built REST APIs and admin dashboards",
+        "Integrated frontend and backend systems with MongoDB"
+      ],
+      technologies: ["Node.js", "TypeScript", "Next.js", "MongoDB", "REST APIs"]
+    },
+    {
+      title: "Full-Stack (MERN) Developer",
       company: "Truwix Tech Solution Pvt. Ltd.",
       location: "On-site",
       type: "Full Time",
-      period: "Sep 2025 - Ongoing",
-      description: "Developing and maintaining RESTful APIs using Node.js (Express) and Python (Flask/FastAPI) for seamless frontend-backend communication. Implementing secure authentication and authorization using JWT and OAuth2 standards. Designing and optimizing database schemas in MongoDB / MySQL / PostgreSQL for efficient data storage and retrieval. Contributing to data-driven features by integrating analytical scripts in Python for real-time insights.",
+      period: "Sep 2025 - Aug 2026",
+      description: "Developed and maintained full-stack MERN applications, REST APIs, JWT/OAuth2 authentication, and database schemas. Integrated third-party services and optimized application performance and security.",
       achievements: [
-        "Developed scalable REST APIs supporting high-volume requests",
-        "Implemented secure authentication systems with JWT and OAuth2",
-        "Optimized database queries for improved performance",
-        "Integrated real-time data processing and analytics"
+        "Developed and maintained full-stack MERN applications",
+        "Implemented JWT/OAuth2 authentication and database schemas",
+        "Integrated third-party services and optimized performance and security"
       ],
-      technologies: ["Node.js", "Express", "Python", "Flask", "FastAPI", "MongoDB", "MySQL", "PostgreSQL", "JWT", "OAuth2"]
+      technologies: ["MongoDB", "Express", "React", "Node.js", "JWT", "OAuth2"]
     },
     {
       title: "Junior Data Analyst",
       company: "Tanvika Software Pvt. Ltd.",
       location: "On-site",
       type: "Full Time",
-      period: "May 2025 - Sept 2025",
-      description: "Completed a hands-on Junior Data Analyst Training Program focused on data analysis, data visualization, and Python programming. Developed end-to-end data analysis projects using libraries like Pandas, NumPy, Matplotlib, and Seaborn. Worked with CSV, Excel, and SQL databases for data extraction and transformation tasks.",
+      period: "May 2025 - Sep 2025",
+      description: "Completed data analysis projects using Python, Pandas, NumPy, Matplotlib, and Seaborn. Worked with CSV, Excel, and SQL data for cleaning, transformation, analysis, and visualization.",
       achievements: [
-        "Completed comprehensive data analysis training program",
-        "Built multiple end-to-end data analysis projects",
-        "Mastered data visualization with Matplotlib and Seaborn",
-        "Gained proficiency in SQL database operations"
+        "Completed data analysis projects using Python, Pandas, NumPy, Matplotlib, and Seaborn",
+        "Worked with CSV, Excel, and SQL data for cleaning, transformation, analysis, and visualization"
       ],
-      technologies: ["Python", "Pandas", "NumPy", "Matplotlib", "Seaborn", "SQL", "Excel", "CSV"]
+      technologies: ["Python", "Pandas", "NumPy", "Matplotlib", "Seaborn", "SQL", "Excel"]
     }
   ];
 
@@ -57,7 +98,7 @@ const Experience = () => {
             Work Experience
           </h1>
           <p className="text-base sm:text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed">
-            Hands-on professional roles in backend development, API design, and data analytics.
+            Professional roles in full-stack development, API design, and data analytics.
           </p>
         </motion.div>
 

@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 
 // Components
 import Navbar from './components/Navbar';
+import Footer from './components/Footer';
 import Home from './pages/Home';
 import About from './pages/About';
 import Projects from './pages/Projects';
@@ -37,10 +38,11 @@ function App({ themeMode, setThemeMode }) {
 
   return (
     <div className={`min-h-screen ${themeMode === 'dark' ? 'dark' : ''}`}>
-      <div className="bg-gray-50 dark:bg-[#0c0c0e] text-gray-900 dark:text-gray-100 transition-colors duration-300 min-h-screen">
+      <div className="bg-[#FFF8F1] dark:bg-[#10101B] text-[#171426] dark:text-white transition-colors duration-300 min-h-screen flex flex-col">
         <Navbar themeMode={themeMode} setThemeMode={setThemeMode} />
-        
-        <AnimatePresence mode="wait">
+
+        <div className="flex-1">
+          <AnimatePresence mode="wait">
           <Routes location={location} key={location.pathname}>
             <Route path="/" element={
               <motion.div
@@ -120,7 +122,10 @@ function App({ themeMode, setThemeMode }) {
               </motion.div>
             } />
           </Routes>
-        </AnimatePresence>
+          </AnimatePresence>
+        </div>
+
+        <Footer />
       </div>
     </div>
   );

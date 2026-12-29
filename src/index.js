@@ -7,9 +7,8 @@ import reportWebVitals from './reportWebVitals';
 
 const Root = () => {
   const [themeMode, setThemeMode] = useState(() => {
-    // Check localStorage for saved theme preference
     const savedTheme = localStorage.getItem('theme');
-    return savedTheme || 'dark'; // Default to dark theme
+    return savedTheme || 'light'; // Predominantly light theme per design system
   });
 
   // Apply theme to document

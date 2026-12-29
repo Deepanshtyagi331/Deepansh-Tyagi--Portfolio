@@ -1,56 +1,108 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;700&family=Lato:wght@300;400;700&display=swap');
 @import 'tailwindcss/base';
 @import 'tailwindcss/components';
 @import 'tailwindcss/utilities';
 
-html {
-  scroll-behavior: smooth;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #FFF8F1;
+    color: #171426;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    letter-spacing: -0.02em;
+  }
 }
 
-body {
-  font-family: 'Outfit', 'Inter', sans-serif;
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: 'Outfit', sans-serif;
-}
-
-.font-serif {
-  font-family: 'Playfair Display', serif;
-}
-
-/* Dark mode base styles */
 html.dark body {
-  background-color: #0b0b0e;
-  color: #E2E8F0;
+  background-color: #10101B;
+  color: #FFFFFF;
 }
 
-/* Editorial Portrait Masking for seamless dark fade */
-.editorial-portrait-mask {
-  -webkit-mask-image: radial-gradient(ellipse at 52% 48%, rgba(0,0,0,1) 42%, rgba(0,0,0,0.7) 62%, rgba(0,0,0,0) 84%),
-                      linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 18%, rgba(0,0,0,1) 82%, rgba(0,0,0,0) 100%),
-                      linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 12%, rgba(0,0,0,1) 85%, rgba(0,0,0,0) 100%);
-  -webkit-mask-composite: source-in;
-  mask-image: radial-gradient(ellipse at 52% 48%, rgba(0,0,0,1) 42%, rgba(0,0,0,0.7) 62%, rgba(0,0,0,0) 84%),
-              linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 18%, rgba(0,0,0,1) 82%, rgba(0,0,0,0) 100%),
-              linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 12%, rgba(0,0,0,1) 85%, rgba(0,0,0,0) 100%);
-  mask-composite: intersect;
+/* Orange-to-purple gradient text utility */
+.text-gradient-brand {
+  background: linear-gradient(135deg, #FF8A3D 0%, #FFAD66 35%, #A855F7 70%, #8B45F7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
-/* Custom animations */
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-20px); }
+.bg-gradient-brand {
+  background: linear-gradient(135deg, #FF8A3D 0%, #8B45F7 100%);
 }
 
-@keyframes glow {
-  0%, 100% { box-shadow: 0 0 20px rgba(108, 92, 231, 0.5); }
-  50% { box-shadow: 0 0 30px rgba(108, 92, 231, 0.8); }
+.bg-gradient-purple {
+  background: linear-gradient(135deg, #8B45F7 0%, #A855F7 100%);
+}
+
+.bg-gradient-cta {
+  background: linear-gradient(90deg, #8B45F7 0%, #A855F7 50%, #FF8A3D 100%);
+}
+
+/* Portrait bottom blend for light About section */
+.about-portrait-fade {
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 78%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 78%, rgba(0, 0, 0, 0) 100%);
+}
+
+/* Subtle floating animation */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes orbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitCounterSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-orbit-cw {
+  animation: orbitSpin 28s linear infinite;
+}
+
+.animate-orbit-ccw {
+  animation: orbitCounterSpin 20s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-slow,
+  .animate-orbit-cw,
+  .animate-orbit-ccw {
+    animation: none;
+  }
 }
 
 /* Custom scrollbar */
@@ -59,14 +111,10 @@ html.dark body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #1e293b;
+  background: #10101B;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(to bottom, #6c5ce7, #a29bfe);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(to bottom, #5f3dc4, #6c5ce7);
+  background: linear-gradient(180deg, #FF8A3D, #8B45F7);
+  border-radius: 9999px;
 }

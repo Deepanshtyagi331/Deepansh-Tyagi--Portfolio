@@ -1,64 +1,89 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FaPython, FaReact, FaNodeJs, FaDatabase, FaGitAlt, FaChartLine, FaBrain, FaCode, FaServer } from 'react-icons/fa';
+import { FaPython, FaReact, FaNodeJs, FaDatabase, FaGitAlt, FaChartLine, FaBrain, FaCode, FaServer, FaHtml5, FaCss3Alt, FaLaptopCode, FaUserShield, FaPlug, FaRocket, FaFileExcel } from 'react-icons/fa';
+import { SiTypescript, SiNextdotjs, SiTailwindcss, SiVite, SiFlask, SiFastapi, SiMongodb, SiPostgresql, SiSqlite, SiSupabase, SiPytorch, SiOpencv } from 'react-icons/si';
 import PageBackground3D from '../components/common/PageBackground3D';
 
 const Skills = () => {
   const skillsCategories = [
     {
-      title: "Programming Languages",
+      title: "Languages",
       icon: <FaCode className="text-xl" />,
       skills: [
         { name: "Python", level: 90, icon: <FaPython className="text-blue-400" /> },
+        { name: "JavaScript", level: 85, icon: <FaCode className="text-yellow-400" /> },
+        { name: "TypeScript", level: 80, icon: <SiTypescript className="text-blue-500" /> },
         { name: "SQL", level: 85, icon: <FaDatabase className="text-amber-400" /> },
-        { name: "JavaScript", level: 80, icon: <FaCode className="text-yellow-400" /> }
+        { name: "HTML5", level: 80, icon: <FaHtml5 className="text-orange-500" /> },
+        { name: "CSS3", level: 80, icon: <FaCss3Alt className="text-sky-400" /> }
       ]
     },
     {
-      title: "Frameworks & Tools",
+      title: "Frontend",
+      icon: <FaLaptopCode className="text-xl" />,
+      skills: [
+        { name: "React", level: 85, icon: <FaReact className="text-cyan-400" /> },
+        { name: "Next.js", level: 75, icon: <SiNextdotjs className="text-white" /> },
+        { name: "Tailwind CSS", level: 85, icon: <SiTailwindcss className="text-teal-400" /> },
+        { name: "Vite", level: 75, icon: <SiVite className="text-purple-400" /> },
+        { name: "Responsive Web Design", level: 80, icon: <FaLaptopCode className="text-gray-300" /> }
+      ]
+    },
+    {
+      title: "Backend",
       icon: <FaServer className="text-xl" />,
       skills: [
-        { name: "Node.js", level: 85, icon: <FaNodeJs className="text-emerald-400" /> },
-        { name: "React", level: 75, icon: <FaReact className="text-cyan-400" /> },
-        { name: "Flask", level: 70, icon: <FaServer className="text-purple-400" /> },
-        { name: "FastAPI", level: 70, icon: <FaServer className="text-teal-400" /> }
+        { name: "Node.js", level: 90, icon: <FaNodeJs className="text-emerald-400" /> },
+        { name: "Express.js", level: 85, icon: <FaServer className="text-gray-300" /> },
+        { name: "FastAPI", level: 75, icon: <SiFastapi className="text-teal-400" /> },
+        { name: "Flask", level: 75, icon: <SiFlask className="text-blue-400" /> },
+        { name: "REST APIs", level: 90, icon: <FaServer className="text-blue-400" /> },
+        { name: "JWT / OAuth2", level: 80, icon: <FaUserShield className="text-amber-400" /> },
+        { name: "Role-Based Access Control", level: 75, icon: <FaUserShield className="text-rose-400" /> }
       ]
     },
     {
-      title: "Data Analysis & ML",
+      title: "Databases",
+      icon: <FaDatabase className="text-xl" />,
+      skills: [
+        { name: "MongoDB", level: 85, icon: <SiMongodb className="text-emerald-400" /> },
+        { name: "PostgreSQL", level: 75, icon: <SiPostgresql className="text-blue-400" /> },
+        { name: "SQLite", level: 75, icon: <SiSqlite className="text-cyan-400" /> },
+        { name: "Supabase", level: 70, icon: <SiSupabase className="text-emerald-300" /> },
+        { name: "Database Design", level: 80, icon: <FaDatabase className="text-indigo-400" /> }
+      ]
+    },
+    {
+      title: "Tools & Delivery",
+      icon: <FaGitAlt className="text-xl" />,
+      skills: [
+        { name: "Git / GitHub", level: 90, icon: <FaGitAlt className="text-orange-400" /> },
+        { name: "Third-Party API Integration", level: 80, icon: <FaPlug className="text-violet-400" /> },
+        { name: "Production Deployment & Maintenance", level: 75, icon: <FaRocket className="text-amber-400" /> }
+      ]
+    },
+    {
+      title: "Data & ML",
       icon: <FaBrain className="text-xl" />,
       skills: [
         { name: "Pandas", level: 85, icon: <FaChartLine className="text-emerald-400" /> },
         { name: "NumPy", level: 85, icon: <FaChartLine className="text-blue-400" /> },
-        { name: "Matplotlib & Seaborn", level: 80, icon: <FaChartLine className="text-amber-400" /> },
-        { name: "EDA & Data Cleaning", level: 90, icon: <FaChartLine className="text-cyan-400" /> },
-        { name: "Predictive Modeling & NLP", level: 75, icon: <FaBrain className="text-pink-400" /> }
+        { name: "EDA & Data Cleaning", level: 85, icon: <FaChartLine className="text-cyan-400" /> },
+        { name: "Hypothesis Testing", level: 70, icon: <FaChartLine className="text-purple-400" /> },
+        { name: "Predictive Modeling", level: 75, icon: <FaBrain className="text-pink-400" /> },
+        { name: "PyTorch", level: 65, icon: <SiPytorch className="text-orange-400" /> },
+        { name: "OpenCV", level: 65, icon: <SiOpencv className="text-teal-400" /> },
+        { name: "CNNs & NLP", level: 70, icon: <FaBrain className="text-rose-400" /> }
       ]
     },
     {
-      title: "Databases & Storage",
-      icon: <FaDatabase className="text-xl" />,
-      skills: [
-        { name: "MongoDB", level: 80, icon: <FaDatabase className="text-emerald-400" /> },
-        { name: "MySQL", level: 75, icon: <FaDatabase className="text-blue-400" /> },
-        { name: "PostgreSQL", level: 70, icon: <FaDatabase className="text-indigo-400" /> }
-      ]
-    },
-    {
-      title: "Visualization & Analytics",
+      title: "Visualization",
       icon: <FaChartLine className="text-xl" />,
       skills: [
-        { name: "Tableau", level: 75, icon: <FaChartLine className="text-blue-400" /> },
         { name: "Power BI", level: 80, icon: <FaChartLine className="text-amber-400" /> },
-        { name: "Excel & Sheets API", level: 85, icon: <FaChartLine className="text-emerald-400" /> }
-      ]
-    },
-    {
-      title: "Development & Deployment",
-      icon: <FaGitAlt className="text-xl" />,
-      skills: [
-        { name: "Git / GitHub", level: 90, icon: <FaGitAlt className="text-orange-400" /> },
-        { name: "REST APIs", level: 85, icon: <FaServer className="text-blue-400" /> }
+        { name: "Tableau", level: 75, icon: <FaChartLine className="text-blue-400" /> },
+        { name: "Matplotlib & Seaborn", level: 80, icon: <FaChartLine className="text-emerald-400" /> },
+        { name: "Excel (Pivot Tables, Charts)", level: 85, icon: <FaFileExcel className="text-green-500" /> }
       ]
     }
   ];
