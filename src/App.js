@@ -207,7 +207,7 @@ function App({ themeMode, setThemeMode }) {
       </div>
 
       {/* 5). Search at the Bottom */}
-      <BottomSearchBar />
+      <BottomSearchBar themeMode={themeMode} />
     </div>
   );
 }

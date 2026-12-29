@@ -10,9 +10,10 @@ import {
   FaDatabase,
   FaTools,
   FaChartBar,
-  FaBrain,
+  FaCloud,
   FaLayerGroup,
   FaServer,
+  FaAws,
 } from 'react-icons/fa';
 import {
   SiJavascript,
@@ -21,23 +22,31 @@ import {
   SiNextdotjs,
   SiFirebase,
   SiSupabase,
+  SiVercel,
+  SiRender,
+  SiCloudflare,
 } from 'react-icons/si';
 import { TECH_CATEGORIES } from '../../data/portfolioData';
 
 const OUTER_ORBIT_NODES = [
   { name: 'React', icon: FaReact, color: '#38BDF8', angle: 0 },
-  { name: 'JavaScript', icon: SiJavascript, color: '#FACC15', angle: 60 },
-  { name: 'Node.js', icon: FaNodeJs, color: '#4ADE80', angle: 120 },
-  { name: 'Python', icon: FaPython, color: '#60A5FA', angle: 180 },
-  { name: 'MongoDB', icon: SiMongodb, color: '#22C55E', angle: 240 },
-  { name: 'TypeScript', icon: SiTypescript, color: '#3B82F6', angle: 300 },
+  { name: 'JavaScript', icon: SiJavascript, color: '#FACC15', angle: 40 },
+  { name: 'Node.js', icon: FaNodeJs, color: '#4ADE80', angle: 80 },
+  { name: 'AWS', icon: FaAws, color: '#FF9900', angle: 120 },
+  { name: 'Python', icon: FaPython, color: '#60A5FA', angle: 160 },
+  { name: 'MongoDB', icon: SiMongodb, color: '#22C55E', angle: 200 },
+  { name: 'TypeScript', icon: SiTypescript, color: '#3B82F6', angle: 240 },
+  { name: 'VPS', icon: FaServer, color: '#FFAD66', angle: 280 },
+  { name: 'Firebase', icon: SiFirebase, color: '#FF8A3D', angle: 320 },
 ];
 
 const INNER_ORBIT_NODES = [
-  { name: 'Next.js', icon: SiNextdotjs, color: '#FFFFFF', angle: 45 },
-  { name: 'GitHub', icon: FaGithub, color: '#E9DCFF', angle: 135 },
-  { name: 'Firebase', icon: SiFirebase, color: '#FF8A3D', angle: 225 },
-  { name: 'Supabase', icon: SiSupabase, color: '#34D399', angle: 315 },
+  { name: 'Next.js', icon: SiNextdotjs, color: '#FFFFFF', angle: 0 },
+  { name: 'Vercel', icon: SiVercel, color: '#FFFFFF', angle: 60 },
+  { name: 'GitHub', icon: FaGithub, color: '#E9DCFF', angle: 120 },
+  { name: 'Render', icon: SiRender, color: '#46E3B7', angle: 180 },
+  { name: 'Supabase', icon: SiSupabase, color: '#34D399', angle: 240 },
+  { name: 'Cloudflare', icon: SiCloudflare, color: '#F38020', angle: 300 },
 ];
 
 const categoryIcons = {
@@ -46,7 +55,7 @@ const categoryIcons = {
   database: <FaDatabase className="text-sm" />,
   tools: <FaTools className="text-sm" />,
   analytics: <FaChartBar className="text-sm" />,
-  ai: <FaBrain className="text-sm" />,
+  cloud: <FaCloud className="text-sm" />,
 };
 
 export default function ExpertiseSection() {

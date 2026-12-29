@@ -4,12 +4,13 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { FaSearch, FaTimes, FaArrowRight } from 'react-icons/fa';
 import { PROJECTS, EXPERIENCES, TECH_CATEGORIES, INTERESTS } from '../data/portfolioData';
 
-export default function BottomSearchBar() {
+export default function BottomSearchBar({ themeMode }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const inputRef = useRef(null);
   const navigate = useNavigate();
   const { pathname } = useLocation();
+  const isLightSubpage = pathname !== '/' && themeMode !== 'dark';
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -110,10 +111,12 @@ export default function BottomSearchBar() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.96 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full mb-2.5 rounded-2xl liquid-glass p-2.5 pointer-events-auto max-h-72 overflow-y-auto"
+            className={`w-full mb-2.5 rounded-2xl p-2.5 pointer-events-auto max-h-72 overflow-y-auto ${
+              isLightSubpage ? 'liquid-glass-light text-[#171426]' : 'liquid-glass text-white'
+            }`}
           >
             {results.length === 0 ? (
-              <div className="px-3 py-4 text-center text-xs text-gray-300">
+              <div className={`px-3 py-4 text-center text-xs ${isLightSubpage ? 'text-[#777184]' : 'text-gray-300'}`}>
                 No matching sections, projects, or skills found.
               </div>
             ) : (
@@ -123,22 +126,28 @@ export default function BottomSearchBar() {
                     key={`${item.type}-${item.title}-${idx}`}
                     type="button"
                     onClick={() => handleSelect(item)}
-                    className="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 transition-colors flex items-center justify-between gap-3 group"
+                    className={`w-full text-left px-3 py-2 rounded-xl transition-colors flex items-center justify-between gap-3 group ${
+                      isLightSubpage ? 'hover:bg-[#8B45F7]/10' : 'hover:bg-white/10'
+                    }`}
                   >
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="px-2 py-0.5 rounded-full bg-[#8B45F7]/30 text-[10px] font-semibold text-[#E9DCFF]">
+                        <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${
+                          isLightSubpage
+                            ? 'bg-[#8B45F7]/15 text-[#8B45F7]'
+                            : 'bg-[#8B45F7]/30 text-[#E9DCFF]'
+                        }`}>
                           {item.type}
                         </span>
-                        <span className="text-xs font-semibold text-white truncate">
+                        <span className={`text-xs font-semibold truncate ${isLightSubpage ? 'text-[#171426]' : 'text-white'}`}>
                           {item.title}
                         </span>
                       </div>
-                      <p className="text-[11px] text-gray-300 truncate mt-0.5">
+                      <p className={`text-[11px] truncate mt-0.5 ${isLightSubpage ? 'text-[#777184]' : 'text-gray-300'}`}>
                         {item.subtitle}
                       </p>
                     </div>
-                    <FaArrowRight className="text-[10px] text-[#FFAD66] opacity-70 group-hover:translate-x-0.5 transition-transform flex-shrink-0" />
+                    <FaArrowRight className="text-[10px] text-[#FF8A3D] opacity-80 group-hover:translate-x-0.5 transition-transform flex-shrink-0" />
                   </button>
                 ))}
               </div>
@@ -150,11 +159,13 @@ export default function BottomSearchBar() {
       {/* Bottom Floating Search Pill */}
       <motion.div
         layout
-        className={`pointer-events-auto flex items-center gap-2.5 rounded-full liquid-glass px-3.5 py-2 transition-all ${
+        className={`pointer-events-auto flex items-center gap-2.5 rounded-full px-3.5 py-2 transition-all ${
+          isLightSubpage ? 'liquid-glass-light' : 'liquid-glass'
+        } ${
           open ? 'w-full' : 'w-auto'
         }`}
       >
-        <FaSearch className="text-xs text-[#FFAD66] flex-shrink-0" />
+        <FaSearch className="text-xs text-[#FF8A3D] flex-shrink-0" />
         {open ? (
           <>
             <input
@@ -164,13 +175,17 @@ export default function BottomSearchBar() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search projects, skills, sections..."
               aria-label="Search portfolio"
-              className="w-full bg-transparent text-xs sm:text-sm text-white placeholder-gray-300 focus:outline-none"
+              className={`w-full bg-transparent text-xs sm:text-sm focus:outline-none ${
+                isLightSubpage ? 'text-[#171426] placeholder-[#777184]' : 'text-white placeholder-gray-300'
+              }`}
             />
             <button
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Close search"
-              className="w-6 h-6 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-gray-200"
+              className={`w-6 h-6 rounded-full flex items-center justify-center ${
+                isLightSubpage ? 'bg-[#171426]/10 hover:bg-[#171426]/20 text-[#171426]' : 'bg-white/10 hover:bg-white/20 text-gray-200'
+              }`}
             >
               <FaTimes className="text-[10px]" />
             </button>
@@ -179,10 +194,14 @@ export default function BottomSearchBar() {
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="inline-flex items-center gap-2 text-xs text-gray-200 hover:text-white pr-1"
+            className={`inline-flex items-center gap-2 text-xs pr-1 ${
+              isLightSubpage ? 'text-[#171426] font-medium' : 'text-gray-200 hover:text-white'
+            }`}
           >
             <span>Search portfolio</span>
-            <kbd className="hidden sm:inline-block px-1.5 py-0.5 rounded bg-white/10 text-[10px] text-gray-300 font-mono">
+            <kbd className={`hidden sm:inline-block px-1.5 py-0.5 rounded text-[10px] font-mono ${
+              isLightSubpage ? 'bg-[#171426]/10 text-[#171426]' : 'bg-white/10 text-gray-300'
+            }`}>
               ⌘K
             </kbd>
           </button>

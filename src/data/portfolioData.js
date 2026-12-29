@@ -73,9 +73,9 @@ export const TECH_CATEGORIES = [
     color: 'from-[#A855F7] to-[#EC4899]',
   },
   {
-    id: 'ai',
-    title: 'AI & Development',
-    items: 'PyTorch, OpenCV, Flask, FastAPI',
+    id: 'cloud',
+    title: 'Cloud & Deployment',
+    items: 'AWS, Vercel, Render, Cloudflare, VPS',
     color: 'from-[#8B45F7] to-[#3B82F6]',
   },
 ];
@@ -92,7 +92,7 @@ export const PROJECTS = [
     website: 'https://crm-v2.dreambytesolution.com',
     ctaLabel: 'Live Project',
     github: null,
-    featured: true,
+    featured: false,
     previewType: 'crm',
   },
   {
@@ -137,6 +137,21 @@ export const PROJECTS = [
     github: null,
     featured: false,
     previewType: 'trivilabs',
+  },
+  {
+    id: 'holiday-expertz',
+    title: 'Holiday Expertz',
+    category: 'Travel Technology & Holiday Rental Platform',
+    shortDesc:
+      'A global holiday rental platform connecting property owners with travellers, enabling property discovery, property listings, direct enquiries, and accommodation management.',
+    fullDesc:
+      'A global holiday rental platform connecting property owners with travellers—featuring property discovery and listings, property owner listing management, direct traveller enquiries, booking and availability experience, property listing plans and tiers, iCal calendar synchronization, and email enquiry notifications.',
+    tech: ['Next.js', 'React', 'iCal Sync', 'Email Enquiries'],
+    website: 'https://www.holidayexpertz.com/',
+    ctaLabel: 'Live Website',
+    github: null,
+    featured: false,
+    previewType: 'holiday',
   },
   {
     id: 'bharatronix',

@@ -118,6 +118,31 @@ export default function ProjectPreviewArt({ type }) {
         </div>
       );
 
+    case 'holiday':
+      return (
+        <div className="relative w-full h-full bg-gradient-to-br from-[#171426] via-[#3B1D5E] to-[#FF8A3D] overflow-hidden select-none">
+          {/* Warm Sunset Horizon Glow */}
+          <div className="absolute right-6 top-4 w-14 h-14 rounded-full bg-gradient-to-br from-[#FFFBEB] via-[#FFAD66] to-[#FF8A3D] opacity-90 blur-[1px] shadow-[0_0_28px_rgba(255,173,102,0.85)]" />
+          <svg viewBox="0 0 320 180" className="relative z-10 w-full h-full" preserveAspectRatio="none">
+            {/* Distant Ocean & Horizon */}
+            <rect x="0" y="118" width="320" height="62" fill="#10101B" opacity="0.72" />
+            <path d="M0,126 Q80,118 160,126 T320,122 L320,180 L0,180 Z" fill="#171426" opacity="0.88" />
+            {/* Modern Holiday Villa Silhouette */}
+            <rect x="34" y="88" width="112" height="44" rx="4" fill="#10101B" stroke="#E9DCFF" strokeOpacity="0.35" strokeWidth="1.2" />
+            <polygon points="26,88 90,62 154,88" fill="#2A1D4A" stroke="#FFAD66" strokeOpacity="0.5" strokeWidth="1.2" />
+            {/* Lit Villa Windows */}
+            <rect x="50" y="98" width="24" height="20" rx="2" fill="#FFAD66" opacity="0.85" />
+            <rect x="82" y="98" width="24" height="20" rx="2" fill="#FF8A3D" opacity="0.8" />
+            <rect x="114" y="102" width="18" height="30" rx="2" fill="#E9DCFF" opacity="0.35" />
+            {/* Palm Silhouette on Right */}
+            <path d="M254,142 Q262,102 250,64" stroke="#10101B" strokeWidth="5" strokeLinecap="round" fill="none" />
+            <path d="M250,64 Q228,54 214,68" stroke="#10101B" strokeWidth="3.5" strokeLinecap="round" fill="none" />
+            <path d="M250,64 Q274,52 288,68" stroke="#10101B" strokeWidth="3.5" strokeLinecap="round" fill="none" />
+            <path d="M250,64 Q240,42 256,36" stroke="#10101B" strokeWidth="3" strokeLinecap="round" fill="none" />
+          </svg>
+        </div>
+      );
+
     case 'bharatronix':
     default:
       return (

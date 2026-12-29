@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { FaArrowRight } from 'react-icons/fa';
 import { EXPERIENCES, EDUCATION_DATA, PERSONAL_INFO } from '../../data/portfolioData';
 
@@ -141,6 +142,16 @@ export default function ExperienceEducationSplit() {
                     {cert.name}
                   </span>
                 ))}
+              </div>
+
+              <div className="pt-2">
+                <Link
+                  to="/education"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full liquid-glass-light text-[#171426] dark:text-white text-xs font-semibold hover:text-[#8B45F7]"
+                >
+                  <span>Explore Education</span>
+                  <FaArrowRight className="text-[10px] text-[#8B45F7]" />
+                </Link>
               </div>
             </motion.div>
 

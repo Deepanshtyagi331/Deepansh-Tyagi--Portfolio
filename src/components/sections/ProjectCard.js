@@ -19,11 +19,6 @@ export default function ProjectCard({ project, index, onSelectDetails }) {
           <ProjectPreviewArt type={project.previewType} />
         </div>
 
-        {project.featured && (
-          <span className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-emerald-500 text-[#0B1020] text-[10px] font-bold uppercase tracking-wider shadow">
-            Featured
-          </span>
-        )}
         {project.badge && (
           <span className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-[#FF8A3D] to-[#8B45F7] text-white text-[10px] font-bold uppercase tracking-wider shadow">
             {project.badge}

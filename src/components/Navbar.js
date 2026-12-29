@@ -129,13 +129,16 @@ const Navbar = ({ themeMode, setThemeMode, drawerOpen, setDrawerOpen, onReplayIn
   };
 
   const activeLabel = NAV_ITEMS.find((i) => i.id === activeSection)?.label || 'Home';
+  const isLightSubpage = pathname !== '/' && themeMode !== 'dark';
 
   return (
     <>
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           scrolled
-            ? 'bg-[#10101B]/80 backdrop-blur-xl border-b border-white/10 shadow-lg py-2'
+            ? isLightSubpage
+              ? 'bg-[#FFF8F1]/85 backdrop-blur-xl border-b border-[#E9DCFF] shadow-sm py-2'
+              : 'bg-[#10101B]/80 backdrop-blur-xl border-b border-white/10 shadow-lg py-2'
             : 'bg-transparent py-3.5'
         }`}
       >
@@ -168,13 +171,13 @@ const Navbar = ({ themeMode, setThemeMode, drawerOpen, setDrawerOpen, onReplayIn
                   animate={{ opacity: 1, width: 'auto', x: 0 }}
                   exit={{ opacity: 0, width: 0, x: -8 }}
                   transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                  className="hidden sm:flex items-center gap-2 overflow-hidden whitespace-nowrap"
+                  className={`hidden sm:flex items-center gap-2 overflow-hidden whitespace-nowrap`}
                 >
-                  <span className="text-xs font-bold font-display text-white">
+                  <span className={`text-xs font-bold font-display ${isLightSubpage ? 'text-[#171426]' : 'text-white'}`}>
                     Deepansh Tyagi
                   </span>
-                  <span className="text-white/30 text-xs">/</span>
-                  <span className="text-xs font-medium text-[#FFAD66]">
+                  <span className={`text-xs ${isLightSubpage ? 'text-[#777184]' : 'text-white/30'}`}>/</span>
+                  <span className="text-xs font-medium text-[#FF8A3D]">
                     {activeLabel}
                   </span>
                 </motion.div>
@@ -260,7 +263,9 @@ const Navbar = ({ themeMode, setThemeMode, drawerOpen, setDrawerOpen, onReplayIn
             <motion.nav
               layout
               aria-label="Primary Navigation"
-              className={`flex items-center gap-1 rounded-full liquid-glass transition-all duration-300 ${
+              className={`flex items-center gap-1 rounded-full transition-all duration-300 ${
+                isLightSubpage ? 'liquid-glass-light' : 'liquid-glass'
+              } ${
                 scrolled ? 'px-1.5 py-1' : 'px-2 py-1.5'
               }`}
             >
@@ -279,6 +284,8 @@ const Navbar = ({ themeMode, setThemeMode, drawerOpen, setDrawerOpen, onReplayIn
                     } ${
                       isActive
                         ? 'bg-gradient-to-r from-[#8B45F7] to-[#A855F7] text-white shadow-glow-purple'
+                        : isLightSubpage
+                        ? 'text-[#171426]/80 hover:text-[#171426] hover:bg-[#8B45F7]/10'
                         : 'text-gray-200 hover:text-white hover:bg-white/10'
                     }`}
                   >
@@ -304,11 +311,15 @@ const Navbar = ({ themeMode, setThemeMode, drawerOpen, setDrawerOpen, onReplayIn
               whileTap={{ scale: 0.92 }}
               onClick={toggleTheme}
               aria-label={themeMode === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-              className={`rounded-full liquid-glass liquid-glass-interactive flex items-center justify-center text-amber-300 hover:text-white ${
+              className={`rounded-full flex items-center justify-center ${
+                isLightSubpage
+                  ? 'liquid-glass-light text-[#8B45F7]'
+                  : 'liquid-glass liquid-glass-interactive text-amber-300 hover:text-white'
+              } ${
                 scrolled ? 'w-9 h-9' : 'w-10 h-10'
               }`}
             >
-              {themeMode === 'dark' ? <FaSun className="text-sm" /> : <FaMoon className="text-sm text-[#E9DCFF]" />}
+              {themeMode === 'dark' ? <FaSun className="text-sm" /> : <FaMoon className={`text-sm ${isLightSubpage ? 'text-[#8B45F7]' : 'text-[#E9DCFF]'}`} />}
             </motion.button>
 
             <button
@@ -326,7 +337,11 @@ const Navbar = ({ themeMode, setThemeMode, drawerOpen, setDrawerOpen, onReplayIn
             <button
               type="button"
               onClick={() => setDrawerOpen?.((prev) => !prev)}
-              className={`lg:hidden rounded-full liquid-glass liquid-glass-interactive flex items-center justify-center text-white ${
+              className={`lg:hidden rounded-full flex items-center justify-center ${
+                isLightSubpage
+                  ? 'liquid-glass-light text-[#171426]'
+                  : 'liquid-glass liquid-glass-interactive text-white'
+              } ${
                 scrolled ? 'w-9 h-9' : 'w-10 h-10'
               }`}
               aria-label="Toggle navigation drawer"

@@ -7,6 +7,7 @@ import ProjectCard from './ProjectCard';
 
 export default function ProjectsSection() {
   const [selectedProject, setSelectedProject] = useState(null);
+  const [isCardHovered, setIsCardHovered] = useState(false);
 
   return (
     <section
@@ -44,16 +45,31 @@ export default function ProjectsSection() {
           </Link>
         </div>
 
-        {/* Responsive 4-Column Desktop Grid showing all 5 preserved + added projects */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {PROJECTS.map((project, index) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              index={index}
-              onSelectDetails={setSelectedProject}
-            />
-          ))}
+        {/* Continuous Right-to-Left Auto-Rotating Project Marquee (pauses when cursor hovers a card) */}
+        <div className="relative overflow-hidden py-2">
+          <div
+            className="animate-marquee-rtl"
+            style={{ animationPlayState: isCardHovered || selectedProject ? 'paused' : 'running' }}
+          >
+            {[0, 1].map((dupIndex) => (
+              <div key={dupIndex} className="flex items-stretch gap-5 pr-5">
+                {PROJECTS.map((project, index) => (
+                  <div
+                    key={`${dupIndex}-${project.id}`}
+                    onMouseEnter={() => setIsCardHovered(true)}
+                    onMouseLeave={() => setIsCardHovered(false)}
+                    className="w-[270px] sm:w-[290px] lg:w-[300px] flex-shrink-0 flex"
+                  >
+                    <ProjectCard
+                      project={project}
+                      index={index}
+                      onSelectDetails={setSelectedProject}
+                    />
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 
