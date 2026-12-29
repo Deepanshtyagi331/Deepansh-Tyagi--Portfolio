@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useTimeGreeting } from '../utils/timeGreeting';
 
 const FIRST_NAME = 'DEEPANSH'.split('');
 const LAST_NAME = 'TYAGI'.split('');
@@ -7,6 +8,7 @@ const LAST_NAME = 'TYAGI'.split('');
 export default function IntroSplash({ onComplete }) {
   const [phase, setPhase] = useState('name'); // 'name' -> 'morph' -> 'exit'
   const [targetOffset, setTargetOffset] = useState({ x: -320, y: -260 });
+  const { greeting } = useTimeGreeting();
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -34,15 +36,16 @@ export default function IntroSplash({ onComplete }) {
     const t1 = setTimeout(() => {
       measureTarget();
       setPhase('morph');
-    }, 1850);
+    }, 1550);
 
+    // Begin opening the split-curtain immediately as the DT badge glides toward the logo (eliminates blank screen)
     const t2 = setTimeout(() => {
       setPhase('exit');
-    }, 3150);
+    }, 1900);
 
     const t3 = setTimeout(() => {
       onComplete();
-    }, 4100);
+    }, 2850);
 
     return () => {
       window.removeEventListener('resize', measureTarget);
@@ -116,9 +119,9 @@ export default function IntroSplash({ onComplete }) {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.1 }}
-              className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.35em] text-[#E9DCFF]/80"
+              className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.3em] text-[#E9DCFF]/85"
             >
-              Welcome to the Portfolio of
+              {greeting} &bull; Welcome to the Portfolio of
             </motion.span>
 
             <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold font-display tracking-[0.08em] text-white flex flex-wrap items-center justify-center gap-x-4">
@@ -201,7 +204,7 @@ export default function IntroSplash({ onComplete }) {
                 }
           }
           transition={{
-            duration: 1.3,
+            duration: 0.95,
             ease: [0.16, 1, 0.3, 1],
           }}
           className="fixed top-1/2 left-1/2 -ml-5 -mt-5 z-20 pointer-events-none"

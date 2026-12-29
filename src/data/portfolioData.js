@@ -7,6 +7,7 @@ export const PERSONAL_INFO = {
   location: 'Ghaziabad, Uttar Pradesh, India',
   resumePath: '/resume.pdf',
   profileImage: '/profile.jpeg',
+  introVideoUrl: null, // Add your intro video URL or '/intro.mp4' here when ready
   availability: 'Available for opportunities',
   aboutSummary:
     "I'm Deepansh Tyagi, a Full-Stack Engineer building production-ready software and Co-Founder at TriviLabs, where we deliver AI-powered digital solutions, automation, and modern web engineering.",

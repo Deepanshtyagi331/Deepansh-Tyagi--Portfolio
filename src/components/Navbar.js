@@ -1,25 +1,46 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaBars, FaTimes, FaSun, FaMoon, FaArrowRight } from 'react-icons/fa';
+import {
+  FaBars,
+  FaTimes,
+  FaSun,
+  FaMoon,
+  FaArrowRight,
+  FaHome,
+  FaUser,
+  FaLayerGroup,
+  FaRocket,
+  FaBriefcase,
+  FaGraduationCap,
+  FaEnvelope,
+  FaDownload,
+  FaCopy,
+  FaCheck,
+  FaRedo,
+  FaExternalLinkAlt,
+} from 'react-icons/fa';
 import BrandLogo from './BrandLogo';
+import { PERSONAL_INFO } from '../data/portfolioData';
 
-const NAV_ITEMS = [
-  { id: 'home', label: 'Home' },
-  { id: 'about', label: 'About' },
-  { id: 'expertise', label: 'Expertise' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'education', label: 'Education' },
-  { id: 'contact', label: 'Contact' },
+export const NAV_ITEMS = [
+  { id: 'home', label: 'Home', icon: FaHome, route: '/' },
+  { id: 'about', label: 'About', icon: FaUser, route: '/about' },
+  { id: 'expertise', label: 'Expertise', icon: FaLayerGroup, route: '/skills' },
+  { id: 'projects', label: 'Projects', icon: FaRocket, route: '/projects' },
+  { id: 'experience', label: 'Experience', icon: FaBriefcase, route: '/experience' },
+  { id: 'education', label: 'Education', icon: FaGraduationCap, route: '/education' },
+  { id: 'contact', label: 'Contact', icon: FaEnvelope, route: '/contact' },
 ];
 
-const Navbar = ({ themeMode, setThemeMode }) => {
+const Navbar = ({ themeMode, setThemeMode, drawerOpen, setDrawerOpen, onReplayIntro }) => {
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
+  const [shortcutsOpen, setShortcutsOpen] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState(false);
+  const holdTimerRef = useRef(null);
 
   useEffect(() => {
     const routeMap = {
@@ -32,7 +53,7 @@ const Navbar = ({ themeMode, setThemeMode }) => {
     };
 
     const onScroll = () => {
-      setScrolled(window.scrollY > 24);
+      setScrolled(window.scrollY > 28);
       if (pathname !== '/') {
         setActiveSection(routeMap[pathname] || 'home');
         return;
@@ -65,7 +86,7 @@ const Navbar = ({ themeMode, setThemeMode }) => {
   }, [pathname]);
 
   const handleNavClick = (sectionId) => {
-    setMenuOpen(false);
+    setDrawerOpen?.(false);
     if (pathname !== '/') {
       navigate('/');
       setTimeout(() => {
@@ -85,124 +106,308 @@ const Navbar = ({ themeMode, setThemeMode }) => {
     setThemeMode(themeMode === 'dark' ? 'light' : 'dark');
   };
 
+  // 8). Hold for shortcuts (long-press ~450ms or right-click on DT logo)
+  const startHold = () => {
+    clearTimeout(holdTimerRef.current);
+    holdTimerRef.current = setTimeout(() => {
+      setShortcutsOpen(true);
+    }, 450);
+  };
+
+  const cancelHold = () => {
+    clearTimeout(holdTimerRef.current);
+  };
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(PERSONAL_INFO.email);
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 1800);
+    } catch {
+      // ignore clipboard errors
+    }
+  };
+
+  const activeLabel = NAV_ITEMS.find((i) => i.id === activeSection)?.label || 'Home';
+
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'bg-[#10101B]/85 backdrop-blur-xl border-b border-white/10 shadow-lg py-2.5'
-          : 'bg-transparent py-4'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between gap-4">
-        {/* Fixed DT. Brand Logo */}
-        <button
-          type="button"
-          data-brand-logo="true"
-          onClick={() => handleNavClick('home')}
-          className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B45F7] rounded-xl px-1"
-          aria-label="Deepansh Tyagi Home"
-        >
-          <BrandLogo size="md" />
-        </button>
+    <>
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+          scrolled
+            ? 'bg-[#10101B]/80 backdrop-blur-xl border-b border-white/10 shadow-lg py-2'
+            : 'bg-transparent py-3.5'
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between gap-3">
+          {/* Fixed DT Brand Logo + 8). Hold for Shortcuts + 9). Collapsing Title */}
+          <div className="relative flex items-center gap-3 min-w-0">
+            <button
+              type="button"
+              data-brand-logo="true"
+              onClick={() => handleNavClick('home')}
+              onPointerDown={startHold}
+              onPointerUp={cancelHold}
+              onPointerLeave={cancelHold}
+              onContextMenu={(e) => {
+                e.preventDefault();
+                setShortcutsOpen((prev) => !prev);
+              }}
+              title="Click for Home • Hold or right-click for quick shortcuts"
+              className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B45F7] rounded-xl px-1 flex-shrink-0"
+              aria-label="Deepansh Tyagi Home (hold for shortcuts)"
+            >
+              <BrandLogo size={scrolled ? 'sm' : 'md'} />
+            </button>
 
-        {/* Center Liquid Glass Pill Navigation */}
-        <nav
-          aria-label="Primary Navigation"
-          className="hidden lg:flex items-center gap-1 rounded-full liquid-glass px-2 py-1.5"
-        >
-          {NAV_ITEMS.map((item) => {
-            const isActive = activeSection === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => handleNavClick(item.id)}
-                className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 ${
-                  isActive
-                    ? 'bg-gradient-to-r from-[#8B45F7] to-[#A855F7] text-white shadow-glow-purple'
-                    : 'text-gray-300 hover:text-white hover:bg-white/5'
-                }`}
-              >
-                {item.label}
-              </button>
-            );
-          })}
-        </nav>
+            {/* 9). Collapsing Title on Scroll */}
+            <AnimatePresence>
+              {scrolled && (
+                <motion.div
+                  initial={{ opacity: 0, width: 0, x: -8 }}
+                  animate={{ opacity: 1, width: 'auto', x: 0 }}
+                  exit={{ opacity: 0, width: 0, x: -8 }}
+                  transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                  className="hidden sm:flex items-center gap-2 overflow-hidden whitespace-nowrap"
+                >
+                  <span className="text-xs font-bold font-display text-white">
+                    Deepansh Tyagi
+                  </span>
+                  <span className="text-white/30 text-xs">/</span>
+                  <span className="text-xs font-medium text-[#FFAD66]">
+                    {activeLabel}
+                  </span>
+                </motion.div>
+              )}
+            </AnimatePresence>
 
-        {/* Right Actions: Theme Toggle + Let's Talk */}
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={themeMode === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-            className="w-10 h-10 rounded-full liquid-glass liquid-glass-interactive flex items-center justify-center text-amber-300 hover:text-white"
-          >
-            {themeMode === 'dark' ? <FaSun className="text-sm" /> : <FaMoon className="text-sm text-[#E9DCFF]" />}
-          </button>
+            {/* 8). Hold-for-Shortcuts Popover */}
+            <AnimatePresence>
+              {shortcutsOpen && (
+                <motion.div
+                  initial={{ opacity: 0, y: -8, scale: 0.94 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -8, scale: 0.94 }}
+                  transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                  className="absolute top-14 left-0 w-60 rounded-2xl liquid-glass p-2 z-50"
+                >
+                  <div className="flex items-center justify-between px-2.5 py-1.5 border-b border-white/10 mb-1">
+                    <span className="text-[10px] font-semibold uppercase tracking-wider text-[#FFAD66]">
+                      Quick Shortcuts
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setShortcutsOpen(false)}
+                      className="text-gray-300 hover:text-white"
+                      aria-label="Close shortcuts"
+                    >
+                      <FaTimes className="text-[10px]" />
+                    </button>
+                  </div>
+                  <div className="space-y-0.5 text-xs">
+                    <a
+                      href={process.env.PUBLIC_URL + PERSONAL_INFO.resumePath}
+                      download="Deepansh_Tyagi_Resume.pdf"
+                      onClick={() => setShortcutsOpen(false)}
+                      className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-gray-100 hover:bg-white/10"
+                    >
+                      <FaDownload className="text-[#FFAD66]" />
+                      <span>Download Resume</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={handleCopyEmail}
+                      className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-gray-100 hover:bg-white/10 text-left"
+                    >
+                      {copiedEmail ? (
+                        <FaCheck className="text-emerald-400" />
+                      ) : (
+                        <FaCopy className="text-[#A855F7]" />
+                      )}
+                      <span>{copiedEmail ? 'Email Copied!' : 'Copy Email Address'}</span>
+                    </button>
+                    <a
+                      href="https://trivilabs.in"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setShortcutsOpen(false)}
+                      className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-gray-100 hover:bg-white/10"
+                    >
+                      <FaExternalLinkAlt className="text-[#38BDF8]" />
+                      <span>Visit TriviLabs</span>
+                    </a>
+                    {onReplayIntro && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setShortcutsOpen(false);
+                          onReplayIntro();
+                        }}
+                        className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-gray-100 hover:bg-white/10 text-left"
+                      >
+                        <FaRedo className="text-[#FF8A3D]" />
+                        <span>Replay Opening Intro</span>
+                      </button>
+                    )}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
 
-          <button
-            type="button"
-            onClick={() => handleNavClick('contact')}
-            className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full liquid-glass-cta text-white text-xs sm:text-sm font-semibold"
-          >
-            <span>Let&apos;s Talk</span>
-            <FaArrowRight className="text-xs" />
-          </button>
-
-          {/* Mobile Menu Toggle */}
-          <button
-            type="button"
-            onClick={() => setMenuOpen((prev) => !prev)}
-            className="lg:hidden w-10 h-10 rounded-full liquid-glass liquid-glass-interactive flex items-center justify-center text-white"
-            aria-label="Toggle mobile menu"
-            aria-expanded={menuOpen}
-          >
-            {menuOpen ? <FaTimes className="text-base" /> : <FaBars className="text-base" />}
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Drawer */}
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.22 }}
-            className="lg:hidden mx-4 mt-3 rounded-2xl liquid-glass p-5"
-          >
-            <div className="flex flex-col gap-2">
+          {/* 1). Shrinks on scroll + 2). Floating Pill + 3). Grows into a menu + 4). Animated icons */}
+          <div className="hidden lg:flex flex-col items-center relative">
+            <motion.nav
+              layout
+              aria-label="Primary Navigation"
+              className={`flex items-center gap-1 rounded-full liquid-glass transition-all duration-300 ${
+                scrolled ? 'px-1.5 py-1' : 'px-2 py-1.5'
+              }`}
+            >
               {NAV_ITEMS.map((item) => {
                 const isActive = activeSection === item.id;
+                const Icon = item.icon;
                 return (
-                  <button
+                  <motion.button
                     key={item.id}
                     type="button"
+                    whileHover={{ y: -1 }}
+                    whileTap={{ scale: 0.95 }}
                     onClick={() => handleNavClick(item.id)}
-                    className={`w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                    className={`group inline-flex items-center gap-1.5 rounded-full font-medium transition-all duration-200 ${
+                      scrolled ? 'px-3 py-1 text-xs' : 'px-3.5 py-1.5 text-xs sm:text-sm'
+                    } ${
                       isActive
-                        ? 'bg-gradient-to-r from-[#8B45F7] to-[#A855F7] text-white'
-                        : 'text-gray-200 hover:bg-white/10'
+                        ? 'bg-gradient-to-r from-[#8B45F7] to-[#A855F7] text-white shadow-glow-purple'
+                        : 'text-gray-200 hover:text-white hover:bg-white/10'
                     }`}
                   >
-                    {item.label}
-                  </button>
+                    <motion.span
+                      animate={isActive ? { scale: [1, 1.18, 1], rotate: [0, -8, 0] } : undefined}
+                      transition={{ duration: 0.35 }}
+                      className="inline-flex group-hover:scale-110 transition-transform"
+                    >
+                      <Icon className="text-[11px]" />
+                    </motion.span>
+                    <span>{item.label}</span>
+                  </motion.button>
                 );
               })}
-              <button
-                type="button"
-                onClick={() => handleNavClick('contact')}
-                className="mt-2 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl liquid-glass-cta text-white text-sm font-semibold"
-              >
-                <span>Let&apos;s Talk</span>
-                <FaArrowRight className="text-xs" />
-              </button>
-            </div>
-          </motion.div>
+
+            </motion.nav>
+          </div>
+
+          {/* Right Actions: Theme Toggle + Let's Talk + Push-Over Drawer Toggle */}
+          <div className="flex items-center gap-2.5">
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.92 }}
+              onClick={toggleTheme}
+              aria-label={themeMode === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+              className={`rounded-full liquid-glass liquid-glass-interactive flex items-center justify-center text-amber-300 hover:text-white ${
+                scrolled ? 'w-9 h-9' : 'w-10 h-10'
+              }`}
+            >
+              {themeMode === 'dark' ? <FaSun className="text-sm" /> : <FaMoon className="text-sm text-[#E9DCFF]" />}
+            </motion.button>
+
+            <button
+              type="button"
+              onClick={() => handleNavClick('contact')}
+              className={`hidden sm:inline-flex items-center gap-2 rounded-full liquid-glass-cta text-white font-semibold transition-all ${
+                scrolled ? 'px-4 py-2 text-xs' : 'px-5 py-2.5 text-xs sm:text-sm'
+              }`}
+            >
+              <span>Let&apos;s Talk</span>
+              <FaArrowRight className="text-xs" />
+            </button>
+
+            {/* 6). Push-Over Drawer Toggle */}
+            <button
+              type="button"
+              onClick={() => setDrawerOpen?.((prev) => !prev)}
+              className={`lg:hidden rounded-full liquid-glass liquid-glass-interactive flex items-center justify-center text-white ${
+                scrolled ? 'w-9 h-9' : 'w-10 h-10'
+              }`}
+              aria-label="Toggle navigation drawer"
+              aria-expanded={drawerOpen}
+            >
+              {drawerOpen ? <FaTimes className="text-base" /> : <FaBars className="text-base" />}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* 6). Push-Over Side Drawer */}
+      <AnimatePresence>
+        {drawerOpen && (
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setDrawerOpen(false)}
+              className="fixed inset-0 z-40 bg-black/45 backdrop-blur-[2px] lg:hidden"
+            />
+            <motion.aside
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '100%' }}
+              transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
+              className="fixed top-0 right-0 bottom-0 z-50 w-64 bg-[#10101B]/95 backdrop-blur-2xl border-l border-white/15 p-5 flex flex-col justify-between lg:hidden shadow-2xl"
+              aria-label="Navigation Drawer"
+            >
+              <div className="space-y-4">
+                <div className="flex items-center justify-between pb-3 border-b border-white/10">
+                  <BrandLogo size="sm" />
+                  <button
+                    type="button"
+                    onClick={() => setDrawerOpen(false)}
+                    className="w-8 h-8 rounded-full liquid-glass flex items-center justify-center text-white"
+                    aria-label="Close drawer"
+                  >
+                    <FaTimes className="text-xs" />
+                  </button>
+                </div>
+
+                <div className="space-y-1.5">
+                  {NAV_ITEMS.map((item) => {
+                    const isActive = activeSection === item.id;
+                    const Icon = item.icon;
+                    return (
+                      <button
+                        key={`drawer-${item.id}`}
+                        type="button"
+                        onClick={() => handleNavClick(item.id)}
+                        className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                          isActive
+                            ? 'bg-gradient-to-r from-[#8B45F7] to-[#A855F7] text-white'
+                            : 'text-gray-200 hover:bg-white/10'
+                        }`}
+                      >
+                        <Icon className="text-xs" />
+                        <span>{item.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="space-y-2.5 pt-4 border-t border-white/10">
+                <button
+                  type="button"
+                  onClick={() => handleNavClick('contact')}
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl liquid-glass-cta text-white text-sm font-semibold"
+                >
+                  <span>Let&apos;s Talk</span>
+                  <FaArrowRight className="text-xs" />
+                </button>
+              </div>
+            </motion.aside>
+          </>
         )}
       </AnimatePresence>
-    </header>
+    </>
   );
 };
 
