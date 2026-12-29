@@ -118,14 +118,10 @@ export default function HeroSection() {
               <button
                 type="button"
                 onClick={() => scrollToSection('projects')}
-                className="group relative overflow-hidden inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-gradient-to-r from-[#FF8A3D] via-[#C0549B] to-[#8B45F7] text-white text-sm font-semibold shadow-glow-orange hover:scale-[1.03] active:scale-[0.98] transition-all"
+                className="group relative overflow-hidden inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full liquid-glass-cta text-white text-sm font-semibold"
               >
                 <span className="relative z-10">Explore My Work</span>
                 <FaArrowRight className="relative z-10 text-xs group-hover:translate-x-0.5 transition-transform" />
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/25 to-transparent"
-                />
               </button>
 
               <a
@@ -133,7 +129,7 @@ export default function HeroSection() {
                 download="Deepansh_Tyagi_Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-full bg-[#171426]/80 backdrop-blur-xl border border-white/20 text-white text-sm font-medium hover:bg-white/10 hover:border-[#FFAD66]/60 transition-all shadow-lg"
+                className="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-full liquid-glass liquid-glass-interactive text-white text-sm font-medium"
               >
                 <span>Download CV</span>
                 <FaDownload className="text-xs text-[#FFAD66]" />
@@ -164,7 +160,7 @@ export default function HeroSection() {
 
       {/* Bottom Glassmorphic Quick-Bar: Scroll Indicator + Core Stack + Socials */}
       <div className="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 lg:px-12 mt-4">
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 px-5 py-3 rounded-2xl bg-[#171426]/65 backdrop-blur-xl border border-white/10 shadow-lg">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 px-5 py-3 rounded-2xl liquid-glass">
           <button
             type="button"
             onClick={() => scrollToSection('about')}

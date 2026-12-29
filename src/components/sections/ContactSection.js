@@ -106,7 +106,7 @@ export default function ContactSection() {
             <div className="pt-2">
               <a
                 href={`mailto:${PERSONAL_INFO.email}`}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#8B45F7] to-[#A855F7] text-white text-xs font-semibold shadow-glow-purple hover:opacity-95 transition-all"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full liquid-glass-cta text-white text-xs font-semibold"
               >
                 <span>Get in Touch</span>
                 <FaArrowRight className="text-[10px]" />
@@ -195,7 +195,7 @@ export default function ContactSection() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-gradient-cta text-white text-xs sm:text-sm font-semibold shadow-glow-purple hover:opacity-95 disabled:opacity-60 transition-all"
+                className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-xl liquid-glass-cta text-white text-xs sm:text-sm font-semibold disabled:opacity-60"
               >
                 <span>{isSubmitting ? 'Sending...' : 'Send Message'}</span>
                 <FaArrowRight className="text-xs" />

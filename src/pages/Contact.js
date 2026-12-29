@@ -264,15 +264,13 @@ const Contact = () => {
               </div>
 
               <div className="pt-2">
-                <motion.button
-                  whileHover={{ scale: 1.03, backgroundColor: '#ffffff', color: '#0c0c0e' }}
-                  whileTap={{ scale: 0.97 }}
+                <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-3.5 px-8 rounded-full border border-gray-400 text-white font-medium text-sm transition-all duration-300 cursor-pointer select-none disabled:opacity-50"
+                  className="w-full py-3.5 px-8 rounded-full liquid-glass-cta text-white font-semibold text-sm cursor-pointer select-none disabled:opacity-50"
                 >
                   {isSubmitting ? 'Sending...' : 'Send Message'}
-                </motion.button>
+                </button>
               </div>
             </form>
           </motion.div>

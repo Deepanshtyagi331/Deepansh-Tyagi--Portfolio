@@ -235,22 +235,21 @@ const Projects = () => {
           transition={{ duration: 0.7, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
           className="text-center mt-16"
         >
-          <div className="bg-[#121215]/90 border border-white/5 rounded-3xl p-8 sm:p-10 max-w-2xl mx-auto shadow-2xl space-y-4">
+          <div className="liquid-glass rounded-3xl p-8 sm:p-10 max-w-2xl mx-auto space-y-4">
             <h3 className="text-2xl font-bold font-display text-white">
               Have a Project in Mind?
             </h3>
-            <p className="text-sm sm:text-base text-gray-400">
+            <p className="text-sm sm:text-base text-gray-300">
               I'm always open to discussing new projects, architectures, and opportunities to build something extraordinary.
             </p>
             <div className="pt-2">
-              <motion.button
-                whileHover={{ scale: 1.04, backgroundColor: '#ffffff', color: '#0c0c0e' }}
-                whileTap={{ scale: 0.96 }}
+              <button
+                type="button"
                 onClick={() => navigate('/contact')}
-                className="px-8 py-3 rounded-full border border-gray-400 text-white font-medium text-sm transition-all duration-300 cursor-pointer select-none"
+                className="px-8 py-3 rounded-full liquid-glass-cta text-white font-semibold text-sm cursor-pointer select-none"
               >
                 Contact me
-              </motion.button>
+              </button>
             </div>
           </div>
         </motion.div>

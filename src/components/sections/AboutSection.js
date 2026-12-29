@@ -56,7 +56,7 @@ export default function AboutSection() {
               <button
                 type="button"
                 onClick={() => scrollTo('expertise')}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white dark:bg-white/10 border border-[#8B45F7]/30 text-[#171426] dark:text-white text-xs sm:text-sm font-semibold shadow-card-light hover:border-[#8B45F7] hover:text-[#8B45F7] transition-all"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full liquid-glass-light text-[#171426] dark:text-white text-xs sm:text-sm font-semibold hover:text-[#8B45F7]"
               >
                 <span>Learn More</span>
                 <FaArrowRight className="text-xs text-[#8B45F7]" />

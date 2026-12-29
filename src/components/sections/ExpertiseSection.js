@@ -91,7 +91,7 @@ export default function ExpertiseSection() {
             <div className="pt-2">
               <Link
                 to="/skills"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 border border-[#8B45F7]/50 text-white text-xs sm:text-sm font-semibold hover:bg-[#8B45F7]/25 transition-all"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full liquid-glass liquid-glass-interactive text-white text-xs sm:text-sm font-semibold"
               >
                 <span>Explore Skills</span>
                 <FaArrowRight className="text-xs text-[#FFAD66]" />

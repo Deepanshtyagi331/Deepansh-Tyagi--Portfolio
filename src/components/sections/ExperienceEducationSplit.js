@@ -43,7 +43,7 @@ export default function ExperienceEducationSplit() {
                   href={process.env.PUBLIC_URL + PERSONAL_INFO.resumePath}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/10 border border-[#8B45F7]/50 text-white text-xs font-semibold hover:bg-[#8B45F7]/25 transition-all"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full liquid-glass liquid-glass-interactive text-white text-xs font-semibold"
                 >
                   <span>View Detailed Resume</span>
                   <FaArrowRight className="text-[10px] text-[#FFAD66]" />

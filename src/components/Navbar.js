@@ -97,6 +97,7 @@ const Navbar = ({ themeMode, setThemeMode }) => {
         {/* Fixed DT. Brand Logo */}
         <button
           type="button"
+          data-brand-logo="true"
           onClick={() => handleNavClick('home')}
           className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B45F7] rounded-xl px-1"
           aria-label="Deepansh Tyagi Home"
@@ -104,10 +105,10 @@ const Navbar = ({ themeMode, setThemeMode }) => {
           <BrandLogo size="md" />
         </button>
 
-        {/* Center Glass Pill Navigation */}
+        {/* Center Liquid Glass Pill Navigation */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden lg:flex items-center gap-1 rounded-full bg-[#171426]/75 backdrop-blur-md border border-white/10 px-2 py-1.5 shadow-card-dark"
+          className="hidden lg:flex items-center gap-1 rounded-full liquid-glass px-2 py-1.5"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
@@ -134,7 +135,7 @@ const Navbar = ({ themeMode, setThemeMode }) => {
             type="button"
             onClick={toggleTheme}
             aria-label={themeMode === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-            className="w-10 h-10 rounded-full bg-[#171426]/80 backdrop-blur-md border border-white/15 flex items-center justify-center text-amber-300 hover:text-white hover:border-[#8B45F7]/60 transition-all"
+            className="w-10 h-10 rounded-full liquid-glass liquid-glass-interactive flex items-center justify-center text-amber-300 hover:text-white"
           >
             {themeMode === 'dark' ? <FaSun className="text-sm" /> : <FaMoon className="text-sm text-[#E9DCFF]" />}
           </button>
@@ -142,7 +143,7 @@ const Navbar = ({ themeMode, setThemeMode }) => {
           <button
             type="button"
             onClick={() => handleNavClick('contact')}
-            className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#8B45F7] via-[#A855F7] to-[#FF8A3D] text-white text-xs sm:text-sm font-semibold shadow-glow-purple hover:opacity-95 hover:scale-[1.02] active:scale-[0.98] transition-all"
+            className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full liquid-glass-cta text-white text-xs sm:text-sm font-semibold"
           >
             <span>Let&apos;s Talk</span>
             <FaArrowRight className="text-xs" />
@@ -152,7 +153,7 @@ const Navbar = ({ themeMode, setThemeMode }) => {
           <button
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
-            className="lg:hidden w-10 h-10 rounded-full bg-[#171426]/85 border border-white/15 flex items-center justify-center text-white"
+            className="lg:hidden w-10 h-10 rounded-full liquid-glass liquid-glass-interactive flex items-center justify-center text-white"
             aria-label="Toggle mobile menu"
             aria-expanded={menuOpen}
           >
@@ -169,7 +170,7 @@ const Navbar = ({ themeMode, setThemeMode }) => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.22 }}
-            className="lg:hidden mx-4 mt-3 rounded-2xl bg-[#171426]/95 backdrop-blur-xl border border-white/15 p-5 shadow-2xl"
+            className="lg:hidden mx-4 mt-3 rounded-2xl liquid-glass p-5"
           >
             <div className="flex flex-col gap-2">
               {NAV_ITEMS.map((item) => {
@@ -182,7 +183,7 @@ const Navbar = ({ themeMode, setThemeMode }) => {
                     className={`w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
                       isActive
                         ? 'bg-gradient-to-r from-[#8B45F7] to-[#A855F7] text-white'
-                        : 'text-gray-200 hover:bg-white/5'
+                        : 'text-gray-200 hover:bg-white/10'
                     }`}
                   >
                     {item.label}
@@ -192,7 +193,7 @@ const Navbar = ({ themeMode, setThemeMode }) => {
               <button
                 type="button"
                 onClick={() => handleNavClick('contact')}
-                className="mt-2 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-[#8B45F7] to-[#FF8A3D] text-white text-sm font-semibold"
+                className="mt-2 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl liquid-glass-cta text-white text-sm font-semibold"
               >
                 <span>Let&apos;s Talk</span>
                 <FaArrowRight className="text-xs" />

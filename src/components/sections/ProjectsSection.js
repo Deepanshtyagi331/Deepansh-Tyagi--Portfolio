@@ -37,7 +37,7 @@ export default function ProjectsSection() {
 
           <Link
             to="/projects"
-            className="self-start md:self-auto inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white dark:bg-white/10 border border-[#8B45F7]/30 text-[#171426] dark:text-white text-xs sm:text-sm font-semibold shadow-card-light hover:border-[#8B45F7] hover:text-[#8B45F7] transition-all"
+            className="self-start md:self-auto inline-flex items-center gap-2 px-5 py-2.5 rounded-full liquid-glass-light text-[#171426] dark:text-white text-xs sm:text-sm font-semibold hover:text-[#8B45F7]"
           >
             <span>View All Projects</span>
             <FaArrowRight className="text-xs text-[#8B45F7]" />
