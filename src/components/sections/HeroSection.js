@@ -25,7 +25,7 @@ export default function HeroSection() {
   return (
     <section
       id="home"
-      className="relative min-h-[780px] lg:min-h-[860px] flex flex-col justify-between overflow-hidden bg-[#10101B] text-white pt-24 pb-20"
+      className="relative min-h-[700px] lg:min-h-[760px] flex flex-col justify-between overflow-hidden bg-[#10101B] text-white pt-20 pb-20"
     >
       {/* Dramatic Mountain & Sunset Atmospheric Backdrop */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
@@ -48,7 +48,7 @@ export default function HeroSection() {
       </div>
 
       {/* Main Hero Content */}
-      <div className="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 lg:px-12 my-auto">
+      <div className="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 lg:px-12 mt-2 lg:mt-4">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
           {/* Left Column */}
           <div className="lg:col-span-7 space-y-6">
