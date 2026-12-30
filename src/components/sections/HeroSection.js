@@ -28,7 +28,7 @@ export default function HeroSection() {
       filter: 'brightness(1.48) contrast(1.04) saturate(1.12) hue-rotate(-8deg)',
     },
     evening: {
-      filter: 'brightness(1.14) contrast(1.18) saturate(1.45)',
+      filter: 'brightness(0.92) contrast(1.18) saturate(1.38)',
     },
     night: {
       filter: 'brightness(0.62) contrast(1.22) saturate(0.48) hue-rotate(195deg)',
