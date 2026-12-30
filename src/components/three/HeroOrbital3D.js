@@ -239,7 +239,7 @@ export default function HeroOrbital3D({ className = '' }) {
                 onFocus={() => setHoveredTech(node.name)}
                 onBlur={() => setHoveredTech(null)}
                 style={{ animationPlayState: hoveredTech ? 'paused' : 'running' }}
-                className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#171426]/90 backdrop-blur-md border border-white/20 flex items-center justify-center shadow-card-dark hover:border-[#FF8A3D]/80 transition-colors ${
+                className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#171426]/90 backdrop-blur-md border border-white/20 flex items-center justify-center shadow-card-dark hover:border-[#FF8A3D]/80 hover:brightness-125 transition-all ${
                   prefersReducedMotion ? '' : 'animate-orbit-ccw [animation-duration:30s]'
                 }`}
                 aria-label={node.name}

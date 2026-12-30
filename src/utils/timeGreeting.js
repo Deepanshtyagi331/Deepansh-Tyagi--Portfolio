@@ -27,6 +27,7 @@ export function getTimeGreeting(date = new Date()) {
 export function getVisitorTimeInfo(date = new Date()) {
   let timeZone = '';
   let localTime = '';
+  let timeOfDay = 0;
 
   try {
     timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
@@ -34,6 +35,7 @@ export function getVisitorTimeInfo(date = new Date()) {
       hour: 'numeric',
       minute: '2-digit',
     }).format(date);
+    timeOfDay = date.getHours() + date.getMinutes() / 60;
   } catch {
     timeZone = '';
     localTime = '';
@@ -44,6 +46,7 @@ export function getVisitorTimeInfo(date = new Date()) {
     greeting: getTimeGreeting(date),
     timeZone,
     localTime,
+    timeOfDay,
   };
 }
 

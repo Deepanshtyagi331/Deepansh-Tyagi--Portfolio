@@ -195,7 +195,7 @@ export default function ContactSection() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-xl liquid-glass-cta text-white text-xs sm:text-sm font-semibold disabled:opacity-60"
+                className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-xl liquid-glass-cta text-white text-xs sm:text-sm font-semibold disabled:opacity-60 hover:-translate-y-0.5"
               >
                 <span>{isSubmitting ? 'Sending...' : 'Send Message'}</span>
                 <FaArrowRight className="text-xs" />

@@ -64,10 +64,10 @@ const Projects = () => {
               <button
                 type="button"
                 onClick={() => navigate('/contact')}
-                className="inline-flex items-center gap-2 px-7 py-3 rounded-full liquid-glass-cta text-white font-semibold text-sm"
+                className="group inline-flex items-center gap-2 px-7 py-3 rounded-full liquid-glass-cta text-white font-semibold text-sm hover:-translate-y-0.5"
               >
                 <span>Let&apos;s Talk</span>
-                <FaArrowRight className="text-xs" />
+                <FaArrowRight className="text-xs group-hover:translate-x-0.5 transition-transform" />
               </button>
             </div>
           </div>
@@ -98,7 +98,7 @@ const Projects = () => {
                 <button
                   type="button"
                   onClick={() => setSelectedProject(null)}
-                  className="w-8 h-8 rounded-full liquid-glass flex items-center justify-center"
+                  className="w-8 h-8 rounded-full liquid-glass liquid-glass-interactive flex items-center justify-center"
                   aria-label="Close project details"
                 >
                   <FaTimes className="text-sm" />

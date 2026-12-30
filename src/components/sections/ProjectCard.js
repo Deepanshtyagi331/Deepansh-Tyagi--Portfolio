@@ -56,10 +56,10 @@ export default function ProjectCard({ project, index, onSelectDetails }) {
             <button
               type="button"
               onClick={() => onSelectDetails(project)}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E9DCFF] hover:text-[#FFAD66] transition-colors"
+              className="group inline-flex items-center gap-1.5 text-xs font-semibold text-[#E9DCFF] hover:text-[#FFAD66] transition-colors"
             >
               <span>{project.ctaLabel}</span>
-              <FaArrowRight className="text-[10px]" />
+              <FaArrowRight className="text-[10px] group-hover:translate-x-0.5 transition-transform" />
             </button>
           )}
 

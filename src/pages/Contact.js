@@ -287,7 +287,7 @@ const Contact = () => {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-8 rounded-full liquid-glass-cta text-white font-semibold text-sm cursor-pointer select-none disabled:opacity-50"
+                  className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-8 rounded-full liquid-glass-cta text-white font-semibold text-sm cursor-pointer select-none disabled:opacity-50 hover:-translate-y-0.5"
                 >
                   <span>{isSubmitting ? 'Sending...' : 'Send Message'}</span>
                   <FaArrowRight className="text-xs" />

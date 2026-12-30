@@ -86,7 +86,7 @@ export default function InterestsSection() {
               <button
                 type="button"
                 onClick={scrollToContact}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full liquid-glass liquid-glass-interactive text-white text-xs font-semibold"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full liquid-glass liquid-glass-interactive text-white text-xs font-semibold hover:-translate-y-0.5"
               >
                 <span>Explore More</span>
                 <FaArrowRight className="text-[10px] text-[#FFAD66]" />

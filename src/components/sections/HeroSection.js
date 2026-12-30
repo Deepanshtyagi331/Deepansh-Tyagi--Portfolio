@@ -18,7 +18,7 @@ const HERO_STACK = ['React', 'Next.js', 'TypeScript', 'Node.js', 'Python', 'AI /
 
 export default function HeroSection() {
   const [introOpen, setIntroOpen] = useState(false);
-  const { phase, greeting, localTime, timeZone } = useTimeGreeting();
+  const { phase, greeting, localTime, timeZone, timeOfDay } = useTimeGreeting();
 
   const backdropStyle = {
     morning: {
@@ -57,7 +57,7 @@ export default function HeroSection() {
         />
 
         {/* Real-Time Sun (Morning/Afternoon/Evening) or Moon (Night) */}
-        <HeroSkyCelestial phase={phase} />
+        <HeroSkyCelestial phase={phase} time={timeOfDay} />
 
         {/* Minimal Left-Edge Readability Gradient so Mountain Landscape Shines Through */}
         <div
@@ -138,7 +138,7 @@ export default function HeroSection() {
               <button
                 type="button"
                 onClick={() => scrollToSection('projects')}
-                className="group relative overflow-hidden inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full liquid-glass-cta text-white text-sm font-semibold"
+                className="group relative overflow-hidden inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full liquid-glass-cta text-white text-sm font-semibold hover:-translate-y-0.5"
               >
                 <span className="relative z-10">Explore My Work</span>
                 <FaArrowRight className="relative z-10 text-xs group-hover:translate-x-0.5 transition-transform" />
@@ -158,7 +158,7 @@ export default function HeroSection() {
               <button
                 type="button"
                 onClick={() => setIntroOpen(true)}
-                className="inline-flex items-center gap-2.5 px-4 py-3 rounded-full text-sm font-medium text-gray-200 hover:text-white transition-colors group"
+                className="inline-flex items-center gap-2.5 px-4 py-3 rounded-full text-sm font-medium text-gray-200 hover:text-white hover:bg-white/10 transition-colors group"
               >
                 <span className="relative w-9 h-9 rounded-full bg-white/15 border border-white/25 flex items-center justify-center group-hover:bg-[#8B45F7] group-hover:border-[#8B45F7] transition-all">
                   <FaPlay className="text-[10px] ml-0.5" />
@@ -346,7 +346,7 @@ export default function HeroSection() {
                           setIntroOpen(false);
                           scrollToSection('projects');
                         }}
-                        className="px-5 py-2.5 rounded-full liquid-glass-cta text-white text-xs font-semibold"
+                        className="px-5 py-2.5 rounded-full liquid-glass-cta text-white text-xs font-semibold hover:-translate-y-0.5"
                       >
                         Explore Projects
                       </button>

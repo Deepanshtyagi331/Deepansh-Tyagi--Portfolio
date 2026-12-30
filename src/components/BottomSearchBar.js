@@ -194,8 +194,8 @@ export default function BottomSearchBar({ themeMode }) {
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className={`inline-flex items-center gap-2 text-xs pr-1 ${
-              isLightSubpage ? 'text-[#171426] font-medium' : 'text-gray-200 hover:text-white'
+            className={`inline-flex items-center gap-2 text-xs pr-1 transition-colors ${
+              isLightSubpage ? 'text-[#171426] font-medium hover:text-[#8B45F7]' : 'text-gray-200 hover:text-white'
             }`}
           >
             <span>Search portfolio</span>

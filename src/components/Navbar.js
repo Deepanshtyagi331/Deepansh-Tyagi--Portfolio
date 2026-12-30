@@ -157,7 +157,7 @@ const Navbar = ({ themeMode, setThemeMode, drawerOpen, setDrawerOpen, onReplayIn
                 setShortcutsOpen((prev) => !prev);
               }}
               title="Click for Home • Hold or right-click for quick shortcuts"
-              className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B45F7] rounded-xl px-1 flex-shrink-0"
+              className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B45F7] rounded-xl px-1 flex-shrink-0 transition-opacity hover:opacity-80"
               aria-label="Deepansh Tyagi Home (hold for shortcuts)"
             >
               <BrandLogo size={scrolled ? 'sm' : 'md'} />
@@ -201,7 +201,7 @@ const Navbar = ({ themeMode, setThemeMode, drawerOpen, setDrawerOpen, onReplayIn
                     <button
                       type="button"
                       onClick={() => setShortcutsOpen(false)}
-                      className="text-gray-300 hover:text-white"
+                      className="text-gray-300 hover:text-white transition-colors"
                       aria-label="Close shortcuts"
                     >
                       <FaTimes className="text-[10px]" />
@@ -212,7 +212,7 @@ const Navbar = ({ themeMode, setThemeMode, drawerOpen, setDrawerOpen, onReplayIn
                       href={process.env.PUBLIC_URL + PERSONAL_INFO.resumePath}
                       download="Deepansh_Tyagi_Resume.pdf"
                       onClick={() => setShortcutsOpen(false)}
-                      className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-gray-100 hover:bg-white/10"
+                      className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-gray-100 hover:bg-white/10 transition-colors"
                     >
                       <FaDownload className="text-[#FFAD66]" />
                       <span>Download Resume</span>
@@ -220,7 +220,7 @@ const Navbar = ({ themeMode, setThemeMode, drawerOpen, setDrawerOpen, onReplayIn
                     <button
                       type="button"
                       onClick={handleCopyEmail}
-                      className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-gray-100 hover:bg-white/10 text-left"
+                      className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-gray-100 hover:bg-white/10 text-left transition-colors"
                     >
                       {copiedEmail ? (
                         <FaCheck className="text-emerald-400" />
@@ -234,7 +234,7 @@ const Navbar = ({ themeMode, setThemeMode, drawerOpen, setDrawerOpen, onReplayIn
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => setShortcutsOpen(false)}
-                      className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-gray-100 hover:bg-white/10"
+                      className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-gray-100 hover:bg-white/10 transition-colors"
                     >
                       <FaExternalLinkAlt className="text-[#38BDF8]" />
                       <span>Visit TriviLabs</span>
@@ -246,7 +246,7 @@ const Navbar = ({ themeMode, setThemeMode, drawerOpen, setDrawerOpen, onReplayIn
                           setShortcutsOpen(false);
                           onReplayIntro();
                         }}
-                        className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-gray-100 hover:bg-white/10 text-left"
+                        className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-gray-100 hover:bg-white/10 text-left transition-colors"
                       >
                         <FaRedo className="text-[#FF8A3D]" />
                         <span>Replay Opening Intro</span>
@@ -325,7 +325,7 @@ const Navbar = ({ themeMode, setThemeMode, drawerOpen, setDrawerOpen, onReplayIn
             <button
               type="button"
               onClick={() => handleNavClick('contact')}
-              className={`hidden sm:inline-flex items-center gap-2 rounded-full liquid-glass-cta text-white font-semibold transition-all ${
+              className={`hidden sm:inline-flex items-center gap-2 rounded-full liquid-glass-cta text-white font-semibold transition-all hover:-translate-y-0.5 ${
                 scrolled ? 'px-4 py-2 text-xs' : 'px-5 py-2.5 text-xs sm:text-sm'
               }`}
             >
@@ -378,7 +378,7 @@ const Navbar = ({ themeMode, setThemeMode, drawerOpen, setDrawerOpen, onReplayIn
                   <button
                     type="button"
                     onClick={() => setDrawerOpen(false)}
-                    className="w-8 h-8 rounded-full liquid-glass flex items-center justify-center text-white"
+                    className="w-8 h-8 rounded-full liquid-glass liquid-glass-interactive flex items-center justify-center text-white"
                     aria-label="Close drawer"
                   >
                     <FaTimes className="text-xs" />
@@ -412,7 +412,7 @@ const Navbar = ({ themeMode, setThemeMode, drawerOpen, setDrawerOpen, onReplayIn
                 <button
                   type="button"
                   onClick={() => handleNavClick('contact')}
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl liquid-glass-cta text-white text-sm font-semibold"
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl liquid-glass-cta text-white text-sm font-semibold hover:-translate-y-0.5"
                 >
                   <span>Let&apos;s Talk</span>
                   <FaArrowRight className="text-xs" />

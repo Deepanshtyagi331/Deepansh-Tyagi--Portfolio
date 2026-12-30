@@ -138,7 +138,7 @@ export default function ExpertiseSection() {
                       onFocus={() => setHoveredTech(node.name)}
                       onBlur={() => setHoveredTech(null)}
                       style={{ animationPlayState: hoveredTech ? 'paused' : 'running' }}
-                      className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#171426]/95 backdrop-blur-md border border-white/15 flex items-center justify-center shadow-card-dark hover:border-[#FF8A3D]/80 transition-colors animate-orbit-ccw [animation-duration:28s]"
+                      className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#171426]/95 backdrop-blur-md border border-white/15 flex items-center justify-center shadow-card-dark hover:border-[#FF8A3D]/80 hover:brightness-125 transition-all animate-orbit-ccw [animation-duration:28s]"
                       aria-label={node.name}
                     >
                       <Icon className="text-lg sm:text-xl" style={{ color: node.color }} />
@@ -170,7 +170,7 @@ export default function ExpertiseSection() {
                       onFocus={() => setHoveredTech(node.name)}
                       onBlur={() => setHoveredTech(null)}
                       style={{ animationPlayState: hoveredTech ? 'paused' : 'running' }}
-                      className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#171426]/95 backdrop-blur-md border border-white/15 flex items-center justify-center shadow-card-dark hover:border-[#8B45F7]/80 transition-colors animate-orbit-cw [animation-duration:20s]"
+                      className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#171426]/95 backdrop-blur-md border border-white/15 flex items-center justify-center shadow-card-dark hover:border-[#8B45F7]/80 hover:brightness-125 transition-all animate-orbit-cw [animation-duration:20s]"
                       aria-label={node.name}
                     >
                       <Icon className="text-base sm:text-lg" style={{ color: node.color }} />
