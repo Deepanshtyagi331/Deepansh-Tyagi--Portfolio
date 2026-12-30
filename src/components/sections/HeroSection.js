@@ -10,7 +10,6 @@ import {
   FaGithub,
   FaEnvelope,
 } from 'react-icons/fa';
-import HeroOrbital3D from '../three/HeroOrbital3D';
 import HeroSkyCelestial from './HeroSkyCelestial';
 import { PERSONAL_INFO } from '../../data/portfolioData';
 import { useTimeGreeting } from '../../utils/timeGreeting';
@@ -44,7 +43,7 @@ export default function HeroSection() {
   return (
     <section
       id="home"
-      className="relative min-h-screen min-h-[100svh] flex flex-col justify-between overflow-hidden bg-[#10101B] text-white pt-20 sm:pt-24 pb-12 sm:pb-16"
+      className="relative min-h-[88svh] lg:min-h-[92vh] flex flex-col justify-between overflow-hidden bg-[#10101B] text-white pt-20 sm:pt-24 pb-12 sm:pb-16"
     >
       {/* Dramatic Mountain & Real-Time Sky Backdrop */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
@@ -72,9 +71,9 @@ export default function HeroSection() {
 
       {/* Main Hero Content */}
       <div className="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 lg:px-12 my-auto py-2">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-6 items-center">
+        <div className="max-w-3xl">
           {/* Left Column */}
-          <div className="lg:col-span-7 space-y-4 sm:space-y-5">
+          <div className="space-y-4 sm:space-y-5">
             {/* Frosted Availability + Timezone Greeting Pill */}
             <motion.div
               initial={{ opacity: 0, y: 12 }}
@@ -94,29 +93,6 @@ export default function HeroSection() {
                 Co-Founder @ TriviLabs
               </span>
             </motion.div>
-
-            {/* Main Headline with Editorial Weight & Tracking Contrast */}
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.08 }}
-              className="text-4xl sm:text-5xl lg:text-[clamp(2.85rem,4.5vw,4.15rem)] font-display leading-[1.03] tracking-[-0.035em] text-white drop-shadow-[0_6px_28px_rgba(0,0,0,0.5)]"
-            >
-              <span className="font-medium text-white/90">Engineering </span>
-              <span className="font-bold text-white">Intelligent</span>
-              <br />
-              <span className="font-bold text-white">Products </span>
-              <span className="font-medium text-white/85">for a</span>
-              <br />
-              <span className="font-medium text-white/90">Smarter </span>
-              <span className="relative inline-block font-bold">
-                <span className="text-gradient-brand">Tomorrow.</span>
-                <span
-                  aria-hidden="true"
-                  className="absolute -bottom-1.5 left-0 right-0 h-[3px] rounded-full bg-gradient-to-r from-[#FF8A3D] via-[#A855F7] to-transparent opacity-90 shadow-[0_0_12px_rgba(168,85,247,0.6)]"
-                />
-              </span>
-            </motion.h1>
 
             {/* Modern Role Identity Pills with Crisp Dot Indicators */}
             <motion.div
@@ -190,14 +166,6 @@ export default function HeroSection() {
                 <span>Watch Intro</span>
               </button>
             </motion.div>
-          </div>
-
-          {/* Right Column: 3D Orbital Sculpture */}
-          <div className="lg:col-span-5 relative h-[290px] sm:h-[360px] lg:h-[min(440px,54vh)] flex items-center justify-center overflow-visible">
-            {/* Ambient radial glow behind 3D sculpture */}
-            <div className="absolute w-56 h-56 sm:w-72 sm:h-72 rounded-full bg-gradient-to-tr from-[#8B45F7]/30 via-[#A855F7]/15 to-[#FF8A3D]/25 blur-3xl pointer-events-none" />
-
-            <HeroOrbital3D />
           </div>
         </div>
       </div>
