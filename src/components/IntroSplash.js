@@ -5,7 +5,7 @@ import { useTimeGreeting } from '../utils/timeGreeting';
 const FIRST_NAME = 'DEEPANSH'.split('');
 const LAST_NAME = 'TYAGI'.split('');
 
-export default function IntroSplash({ onComplete }) {
+export default function IntroSplash({ onComplete, delay = 0 }) {
   const [phase, setPhase] = useState('name'); // 'name' -> 'morph' -> 'exit'
   const [targetOffset, setTargetOffset] = useState({ x: -320, y: -260 });
   const { greeting } = useTimeGreeting();
@@ -36,16 +36,16 @@ export default function IntroSplash({ onComplete }) {
     const t1 = setTimeout(() => {
       measureTarget();
       setPhase('morph');
-    }, 1550);
+    }, 2300 + delay * 1000);
 
     // Begin opening the split-curtain immediately as the DT badge glides toward the logo (eliminates blank screen)
     const t2 = setTimeout(() => {
       setPhase('exit');
-    }, 1900);
+    }, 2750 + delay * 1000);
 
     const t3 = setTimeout(() => {
       onComplete();
-    }, 2850);
+    }, 3900 + delay * 1000);
 
     return () => {
       window.removeEventListener('resize', measureTarget);
@@ -53,7 +53,7 @@ export default function IntroSplash({ onComplete }) {
       clearTimeout(t2);
       clearTimeout(t3);
     };
-  }, [onComplete]);
+  }, [onComplete, delay]);
 
   return (
     <AnimatePresence>
@@ -97,7 +97,7 @@ export default function IntroSplash({ onComplete }) {
               ? { opacity: 0.55, scale: 1, rotate: 45 }
               : { opacity: 0, scale: 1.25, rotate: 110 }
           }
-          transition={{ duration: 1.6, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 1.6, delay, ease: [0.16, 1, 0.3, 1] }}
           className="absolute w-[310px] h-[310px] sm:w-[430px] sm:h-[430px] rounded-full border border-white/10 pointer-events-none"
         >
           <span className="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-[#FF8A3D] shadow-[0_0_12px_#FF8A3D]" />
@@ -118,7 +118,7 @@ export default function IntroSplash({ onComplete }) {
             <motion.span
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.1 }}
+              transition={{ duration: 0.7, delay: 0.1 + delay }}
               className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.3em] text-[#E9DCFF]/85"
             >
               {greeting} &bull; Welcome to the Portfolio of
@@ -133,7 +133,7 @@ export default function IntroSplash({ onComplete }) {
                     animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                     transition={{
                       duration: 0.65,
-                      delay: 0.15 + idx * 0.045,
+                      delay: 0.15 + delay + idx * 0.045,
                       ease: [0.16, 1, 0.3, 1],
                     }}
                     className="inline-block"
@@ -150,7 +150,7 @@ export default function IntroSplash({ onComplete }) {
                     animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                     transition={{
                       duration: 0.65,
-                      delay: 0.52 + idx * 0.05,
+                      delay: 0.52 + delay + idx * 0.05,
                       ease: [0.16, 1, 0.3, 1],
                     }}
                     className="inline-block"
@@ -165,7 +165,7 @@ export default function IntroSplash({ onComplete }) {
               <motion.div
                 initial={{ x: '-100%' }}
                 animate={{ x: '0%' }}
-                transition={{ duration: 1.55, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ duration: 1.55, delay: 0.15 + delay, ease: [0.16, 1, 0.3, 1] }}
                 className="w-full h-full bg-gradient-to-r from-[#FF8A3D] via-[#A855F7] to-[#8B45F7]"
               />
             </div>
@@ -173,7 +173,7 @@ export default function IntroSplash({ onComplete }) {
             <motion.span
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.7, delay: 0.65 }}
+              transition={{ duration: 0.7, delay: 0.65 + delay }}
               className="text-xs text-gray-300 tracking-wide"
             >
               Full-Stack Engineer &bull; Co-Founder @ TriviLabs
@@ -204,7 +204,7 @@ export default function IntroSplash({ onComplete }) {
                 }
           }
           transition={{
-            duration: 0.95,
+            duration: 1.2,
             ease: [0.16, 1, 0.3, 1],
           }}
           className="fixed top-1/2 left-1/2 -ml-5 -mt-5 z-20 pointer-events-none"

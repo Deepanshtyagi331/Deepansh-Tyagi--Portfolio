@@ -7,6 +7,7 @@ import Navbar, { NAV_ITEMS } from './components/Navbar';
 import IntroSplash from './components/IntroSplash';
 import BottomSearchBar from './components/BottomSearchBar';
 import CustomCursor from './components/CustomCursor';
+import CinematicIntro from './components/CinematicIntro';
 import Footer from './components/Footer';
 import Home from './pages/Home';
 import About from './pages/About';
@@ -19,12 +20,47 @@ import Contact from './pages/Contact';
 function App({ themeMode, setThemeMode }) {
   const location = useLocation();
   const navigate = useNavigate();
-  const [showIntro, setShowIntro] = useState(true);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const touchStartRef = useRef(null);
 
+  // Decide once whether the cinematic intro should play this session
+  const [cinematicEligible] = useState(() => {
+    try {
+      const seen = sessionStorage.getItem('portfolio-intro-seen');
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      return !seen && !reduced;
+    } catch {
+      return true;
+    }
+  });
+  const [showCinematic, setShowCinematic] = useState(cinematicEligible);
+  const [showIntro, setShowIntro] = useState(!cinematicEligible);
+  const [splashDelay, setSplashDelay] = useState(0);
+
   const handleIntroComplete = useCallback(() => {
     setShowIntro(false);
+  }, []);
+
+  // Fired when the video ends/skips: mount the splash underneath the fading overlay.
+  // Delay its inner animations so the word-by-word reveal plays AS the portal lifts,
+  // not hidden behind it.
+  const handleCinematicHandoff = useCallback(() => {
+    setSplashDelay(1.15);
+    setShowIntro(true);
+  }, []);
+
+  const handleCinematicComplete = useCallback(() => {
+    try {
+      sessionStorage.setItem('portfolio-intro-seen', '1');
+    } catch {
+      // sessionStorage unavailable — intro will replay next visit, which is acceptable
+    }
+    setShowCinematic(false);
+  }, []);
+
+  const replayIntro = useCallback(() => {
+    setShowIntro(false);
+    setShowCinematic(true);
   }, []);
 
   // 7). Swipe between tabs (on Home) + 10). Swipe back anywhere (on subpages)
@@ -100,7 +136,10 @@ function App({ themeMode, setThemeMode }) {
 
   return (
     <div className={`min-h-screen ${themeMode === 'dark' ? 'dark' : ''}`}>
-      {showIntro && <IntroSplash onComplete={handleIntroComplete} />}
+      {showCinematic && (
+        <CinematicIntro onHandoff={handleCinematicHandoff} onComplete={handleCinematicComplete} />
+      )}
+      {showIntro && <IntroSplash onComplete={handleIntroComplete} delay={splashDelay} />}
       <CustomCursor />
 
       <Navbar
@@ -108,7 +147,7 @@ function App({ themeMode, setThemeMode }) {
         setThemeMode={setThemeMode}
         drawerOpen={drawerOpen}
         setDrawerOpen={setDrawerOpen}
-        onReplayIntro={() => setShowIntro(true)}
+        onReplayIntro={replayIntro}
       />
 
       {/* 6). Push-Over Drawer Container + 7 & 10). Swipe Gesture Listener */}
