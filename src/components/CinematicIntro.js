@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaForward } from 'react-icons/fa';
+import { FaForward, FaVolumeUp, FaVolumeMute } from 'react-icons/fa';
 
 const VIDEO_SRC = '/videos/portfolio-intro.mp4';
 
@@ -9,6 +9,7 @@ const CinematicIntro = ({ onHandoff, onComplete }) => {
   const finishTimerRef = useRef(null);
   const completedRef = useRef(false);
 
+  const [muted, setMuted] = useState(true);
   const [poster, setPoster] = useState(null);
   const [needsTap, setNeedsTap] = useState(false);
   const [transitioning, setTransitioning] = useState(false);
@@ -45,6 +46,7 @@ const CinematicIntro = ({ onHandoff, onComplete }) => {
 
     const unmute = () => {
       video.muted = false;
+      setMuted(false);
     };
 
     const tryPlay = () => {
@@ -53,6 +55,7 @@ const CinematicIntro = ({ onHandoff, onComplete }) => {
       if (p && typeof p.catch === 'function') {
         p.catch(() => {
           video.muted = true;
+          setMuted(true);
           const p2 = video.play();
           if (p2 && typeof p2.catch === 'function') {
             p2.catch(() => setNeedsTap(true));
@@ -147,11 +150,19 @@ const CinematicIntro = ({ onHandoff, onComplete }) => {
     }
   };
 
+  const toggleSound = () => {
+    const video = videoRef.current;
+    const next = !muted;
+    setMuted(next);
+    if (video) video.muted = next;
+  };
+
   const handlePlayTap = () => {
     const video = videoRef.current;
     setNeedsTap(false);
     if (video) {
       video.muted = false;
+      setMuted(false);
       video.play().catch(() => setNeedsTap(true));
     }
   };
@@ -287,6 +298,16 @@ const CinematicIntro = ({ onHandoff, onComplete }) => {
               style={{ width: `${Math.round(progress * 100)}%` }}
             />
           </div>
+
+          <button
+            type="button"
+            onClick={toggleSound}
+            aria-label={muted ? 'Unmute intro video' : 'Mute intro video'}
+            aria-pressed={!muted}
+            className="w-10 h-10 rounded-full liquid-glass liquid-glass-interactive flex items-center justify-center text-white/90 hover:text-white"
+          >
+            {muted ? <FaVolumeMute size={14} /> : <FaVolumeUp size={14} />}
+          </button>
 
           <button
             type="button"
