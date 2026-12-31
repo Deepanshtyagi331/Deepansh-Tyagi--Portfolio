@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import Navbar, { NAV_ITEMS } from './components/Navbar';
 import IntroSplash from './components/IntroSplash';
 import BottomSearchBar from './components/BottomSearchBar';
+import CustomCursor from './components/CustomCursor';
 import Footer from './components/Footer';
 import Home from './pages/Home';
 import About from './pages/About';
@@ -100,6 +101,7 @@ function App({ themeMode, setThemeMode }) {
   return (
     <div className={`min-h-screen ${themeMode === 'dark' ? 'dark' : ''}`}>
       {showIntro && <IntroSplash onComplete={handleIntroComplete} />}
+      <CustomCursor />
 
       <Navbar
         themeMode={themeMode}

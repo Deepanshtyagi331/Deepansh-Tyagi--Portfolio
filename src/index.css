@@ -300,6 +300,62 @@ html.dark .liquid-glass-light {
   }
 }
 
+/* Custom cursor (dot + trailing ring) */
+.custom-cursor-dot,
+.custom-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 999999;
+  border-radius: 9999px;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  will-change: transform;
+}
+
+.custom-cursor-visible {
+  opacity: 1;
+}
+
+.custom-cursor-dot {
+  width: 8px;
+  height: 8px;
+  background: linear-gradient(135deg, #FF8A3D 0%, #A855F7 100%);
+  transform: translate(-50%, -50%);
+}
+
+.custom-cursor-ring {
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid rgba(139, 69, 247, 0.55);
+  transition:
+    opacity 0.25s ease,
+    width 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.custom-cursor-ring.cursor-ring--active {
+  width: 52px;
+  height: 52px;
+  border-color: rgba(255, 138, 61, 0.8);
+  background-color: rgba(139, 69, 247, 0.08);
+}
+
+html.custom-cursor-enabled,
+html.custom-cursor-enabled body,
+html.custom-cursor-enabled a,
+html.custom-cursor-enabled button,
+html.custom-cursor-enabled input,
+html.custom-cursor-enabled textarea,
+html.custom-cursor-enabled select,
+html.custom-cursor-enabled [role="button"],
+html.custom-cursor-enabled label {
+  cursor: none;
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
