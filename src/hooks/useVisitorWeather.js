@@ -1,8 +1,11 @@
 import { useEffect, useState } from 'react';
 
-const CACHE_KEY = 'portfolio-visitor-weather-v1';
+const VISITOR_CACHE_KEY = 'portfolio-visitor-weather-v1';
+const DEHRADUN_CACHE_KEY = 'portfolio-dehradun-weather-v1';
+const TOGGLE_KEY = 'portfolio-weather-personalized';
 const CACHE_TTL = 10 * 60 * 1000; // 10 minutes
 const FALLBACK_LOCATION = { latitude: 28.6139, longitude: 77.209, city: 'New Delhi' };
+const DEHRADUN_LOCATION = { latitude: 30.3165, longitude: 78.0322 };
 
 // Maps Open-Meteo WMO weather codes -> simple effect conditions
 export function mapWeatherCode(code = 0) {
@@ -17,9 +20,9 @@ export function mapWeatherCode(code = 0) {
   return 'partly';
 }
 
-function readCache() {
+function readCache(key) {
   try {
-    const raw = sessionStorage.getItem(CACHE_KEY);
+    const raw = sessionStorage.getItem(key);
     if (!raw) return null;
     const data = JSON.parse(raw);
     if (!data || Date.now() - data.fetchedAt > CACHE_TTL) return null;
@@ -29,11 +32,28 @@ function readCache() {
   }
 }
 
-function writeCache(data) {
+function writeCache(key, data) {
   try {
-    sessionStorage.setItem(CACHE_KEY, JSON.stringify(data));
+    sessionStorage.setItem(key, JSON.stringify(data));
   } catch {
     // storage unavailable (private mode etc.) — weather just won't be cached
+  }
+}
+
+function readToggle() {
+  try {
+    const raw = sessionStorage.getItem(TOGGLE_KEY);
+    return raw === null ? false : raw === '1';
+  } catch {
+    return false;
+  }
+}
+
+function writeToggle(on) {
+  try {
+    sessionStorage.setItem(TOGGLE_KEY, on ? '1' : '0');
+  } catch {
+    // ignore
   }
 }
 
@@ -99,35 +119,92 @@ async function fetchOpenMeteo(coords) {
 }
 
 export function useVisitorWeather() {
-  const [weather, setWeather] = useState(() => readCache());
-  const [isLoading, setIsLoading] = useState(() => !readCache());
+  const [visitorWeather, setVisitorWeather] = useState(() => readCache(VISITOR_CACHE_KEY));
+  const [dehradunWeather, setDehradunWeather] = useState(() => readCache(DEHRADUN_CACHE_KEY));
+  const [weatherOn, setWeatherOn] = useState(() => readToggle());
+  const [isLoading, setIsLoading] = useState(() => !readCache(VISITOR_CACHE_KEY));
   const [isLocating, setIsLocating] = useState(false);
 
-  // On mount: load silently via IP geolocation — no permission prompt.
+  const loadDehradun = async () => {
+    const cached = readCache(DEHRADUN_CACHE_KEY);
+    if (cached) {
+      setDehradunWeather(cached);
+      return;
+    }
+    try {
+      const data = await fetchOpenMeteo({
+        ...DEHRADUN_LOCATION,
+        city: '',
+        source: 'dehradun',
+      });
+      writeCache(DEHRADUN_CACHE_KEY, data);
+      setDehradunWeather(data);
+    } catch {
+      // keep whatever we have
+    }
+  };
+
+  // On mount: if toggle is ON, auto-request GPS permission.
+  // If toggle is OFF, use cached/IP visitor weather but display Dehradun.
   useEffect(() => {
     let cancelled = false;
 
     (async () => {
       try {
-        const cached = readCache();
-        if (cached) {
-          if (!cancelled) {
-            setWeather(cached);
-            setIsLoading(false);
+        // Always preload Dehradun as fallback
+        loadDehradun();
+
+        if (readToggle()) {
+          // Toggle ON: auto-request GPS permission (shows prompt on first load)
+          try {
+            const coords = await requestPrecisePosition();
+            if (!cancelled) {
+              const data = await fetchOpenMeteo(coords);
+              writeCache(VISITOR_CACHE_KEY, data);
+              setVisitorWeather(data);
+              setIsLoading(false);
+            }
+          } catch {
+            // GPS denied or failed — fallback to IP
+            const cached = readCache(VISITOR_CACHE_KEY);
+            if (cached) {
+              if (!cancelled) {
+                setVisitorWeather(cached);
+                setIsLoading(false);
+              }
+            } else {
+              const location = (await getLocationByIp()) || {
+                ...FALLBACK_LOCATION,
+                source: 'fallback',
+              };
+              const data = await fetchOpenMeteo(location);
+              writeCache(VISITOR_CACHE_KEY, data);
+              if (!cancelled) {
+                setVisitorWeather(data);
+                setIsLoading(false);
+              }
+            }
           }
-          return;
-        }
-
-        const location = (await getLocationByIp()) || {
-          ...FALLBACK_LOCATION,
-          source: 'fallback',
-        };
-        const data = await fetchOpenMeteo(location);
-        writeCache(data);
-
-        if (!cancelled) {
-          setWeather(data);
-          setIsLoading(false);
+        } else {
+          // Toggle OFF: use cached visitor weather or IP fallback (but display Dehradun)
+          const cached = readCache(VISITOR_CACHE_KEY);
+          if (cached) {
+            if (!cancelled) {
+              setVisitorWeather(cached);
+              setIsLoading(false);
+            }
+          } else {
+            const location = (await getLocationByIp()) || {
+              ...FALLBACK_LOCATION,
+              source: 'fallback',
+            };
+            const data = await fetchOpenMeteo(location);
+            writeCache(VISITOR_CACHE_KEY, data);
+            if (!cancelled) {
+              setVisitorWeather(data);
+              setIsLoading(false);
+            }
+          }
         }
       } catch {
         if (!cancelled) setIsLoading(false);
@@ -137,7 +214,40 @@ export function useVisitorWeather() {
     return () => {
       cancelled = true;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  const setPersonalized = (on) => {
+    setWeatherOn(on);
+    writeToggle(on);
+    if (!on) {
+      loadDehradun();
+    } else {
+      // When toggling ON, auto-request GPS permission
+      (async () => {
+        try {
+          const coords = await requestPrecisePosition();
+          const data = await fetchOpenMeteo(coords);
+          writeCache(VISITOR_CACHE_KEY, data);
+          setVisitorWeather(data);
+        } catch {
+          // GPS failed — fallback to IP or cached weather
+          const cached = readCache(VISITOR_CACHE_KEY);
+          if (cached) {
+            setVisitorWeather(cached);
+          } else {
+            const location = (await getLocationByIp()) || {
+              ...FALLBACK_LOCATION,
+              source: 'fallback',
+            };
+            const data = await fetchOpenMeteo(location);
+            writeCache(VISITOR_CACHE_KEY, data);
+            setVisitorWeather(data);
+          }
+        }
+      })();
+    }
+  };
 
   // Opt-in precise GPS: called only when the visitor clicks the locate button.
   const locatePrecise = async () => {
@@ -146,8 +256,8 @@ export function useVisitorWeather() {
     try {
       const coords = await requestPrecisePosition();
       const data = await fetchOpenMeteo(coords);
-      writeCache(data);
-      setWeather(data);
+      writeCache(VISITOR_CACHE_KEY, data);
+      setVisitorWeather(data);
     } catch {
       // user denied or timed out — keep the IP-based weather as-is
     } finally {
@@ -155,5 +265,8 @@ export function useVisitorWeather() {
     }
   };
 
-  return { weather, isLoading, isLocating, locatePrecise };
+  // Fall back to visitor weather while Dehradun data is still loading
+  const weather = weatherOn ? visitorWeather : dehradunWeather || visitorWeather;
+
+  return { weather, weatherOn, setPersonalized, isLoading, isLocating, locatePrecise };
 }

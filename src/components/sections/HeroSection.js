@@ -52,7 +52,8 @@ const WEATHER_META = {
 export default function HeroSection() {
   const [introOpen, setIntroOpen] = useState(false);
   const { phase, greeting, localTime, timeZone, timeOfDay } = useTimeGreeting();
-  const { weather, isLocating, locatePrecise } = useVisitorWeather();
+  const { weather, weatherOn, setPersonalized, isLocating, locatePrecise } =
+    useVisitorWeather();
   const weatherDim = WEATHER_DIM[weather?.condition] ?? 1;
 
   const backdropStyle = {
@@ -133,32 +134,53 @@ export default function HeroSection() {
                 )}
                 <span className="text-white/50">&bull;</span>
                 <span>{label}</span>
-                {weather.city && (
-                  <>
-                    <span className="text-white/50">&bull;</span>
-                    <span className="text-white/70">{weather.city}</span>
-                  </>
-                )}
               </div>
             );
           })()}
 
-          {/* Opt-in precise GPS — shown until visitor grants location access */}
-          {weather.source !== 'gps' && typeof navigator !== 'undefined' && navigator.geolocation && (
-            <button
-              type="button"
-              onClick={locatePrecise}
-              disabled={isLocating}
-              title="Use my precise location"
-              aria-label="Use my precise location"
-              className="text-white/60 hover:text-white transition-colors disabled:opacity-50"
-              style={{ textShadow: '0 1px 10px rgba(10, 10, 20, 0.8)' }}
-            >
-              <FaLocationArrow
-                className={`text-sm ${isLocating ? 'animate-spin' : ''}`}
-              />
-            </button>
-          )}
+          {/* ON/OFF toggle: visitor weather vs default (Dehradun) weather */}
+          <button
+            type="button"
+            role="switch"
+            aria-checked={weatherOn}
+            aria-label="Toggle personal weather"
+            onClick={() => setPersonalized(!weatherOn)}
+            title={
+              weatherOn
+                ? 'Showing your local weather — tap for default'
+                : 'Showing default weather — tap for yours'
+            }
+            className="relative w-9 h-5 rounded-full transition-colors duration-300 flex-shrink-0"
+            style={{
+              backgroundColor: weatherOn
+                ? 'rgba(125, 211, 252, 0.55)'
+                : 'rgba(255, 255, 255, 0.22)',
+              boxShadow: '0 1px 10px rgba(10, 10, 20, 0.6)',
+            }}
+          >
+            <span
+              className="absolute top-0.5 w-4 h-4 rounded-full bg-white transition-all duration-300"
+              style={{ left: weatherOn ? '18px' : '2px' }}
+            />
+          </button>
+
+          {/* Opt-in precise GPS — only in personalized mode until granted */}
+          {weatherOn &&
+            weather.source !== 'gps' &&
+            typeof navigator !== 'undefined' &&
+            navigator.geolocation && (
+              <button
+                type="button"
+                onClick={locatePrecise}
+                disabled={isLocating}
+                title="Use my precise location"
+                aria-label="Use my precise location"
+                className="text-white/60 hover:text-white transition-colors disabled:opacity-50"
+                style={{ textShadow: '0 1px 10px rgba(10, 10, 20, 0.8)' }}
+              >
+                <FaLocationArrow className={`text-sm ${isLocating ? 'animate-spin' : ''}`} />
+              </button>
+            )}
         </motion.div>
       )}
 
