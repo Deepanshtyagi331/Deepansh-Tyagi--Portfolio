@@ -37,17 +37,19 @@ function writeCache(data) {
   }
 }
 
-function getPosition() {
-  return new Promise((resolve) => {
-    if (!navigator.geolocation) return resolve(null);
+// Requests precise GPS coordinates — only call on explicit user action
+function requestPrecisePosition() {
+  return new Promise((resolve, reject) => {
+    if (!navigator.geolocation) return reject(new Error('unsupported'));
     navigator.geolocation.getCurrentPosition(
       (pos) =>
         resolve({
           latitude: pos.coords.latitude,
           longitude: pos.coords.longitude,
+          source: 'gps',
         }),
-      () => resolve(null),
-      { timeout: 6000, maximumAge: 10 * 60 * 1000 }
+      (err) => reject(err),
+      { timeout: 10000, maximumAge: 5 * 60 * 1000, enableHighAccuracy: true }
     );
   });
 }
@@ -68,6 +70,7 @@ async function getLocationByIp() {
         latitude: data.latitude,
         longitude: data.longitude,
         city: data.city || '',
+        source: 'ip',
       };
     }
   } catch {
@@ -90,6 +93,7 @@ async function fetchOpenMeteo(coords) {
     isDay: current.is_day === 1,
     temperature: typeof current.temperature_2m === 'number' ? current.temperature_2m : null,
     city: coords.city || '',
+    source: coords.source || 'ip',
     fetchedAt: Date.now(),
   };
 }
@@ -97,7 +101,9 @@ async function fetchOpenMeteo(coords) {
 export function useVisitorWeather() {
   const [weather, setWeather] = useState(() => readCache());
   const [isLoading, setIsLoading] = useState(() => !readCache());
+  const [isLocating, setIsLocating] = useState(false);
 
+  // On mount: load silently via IP geolocation — no permission prompt.
   useEffect(() => {
     let cancelled = false;
 
@@ -112,8 +118,10 @@ export function useVisitorWeather() {
           return;
         }
 
-        const geo = await getPosition();
-        const location = geo || (await getLocationByIp()) || FALLBACK_LOCATION;
+        const location = (await getLocationByIp()) || {
+          ...FALLBACK_LOCATION,
+          source: 'fallback',
+        };
         const data = await fetchOpenMeteo(location);
         writeCache(data);
 
@@ -131,5 +139,21 @@ export function useVisitorWeather() {
     };
   }, []);
 
-  return { weather, isLoading };
+  // Opt-in precise GPS: called only when the visitor clicks the locate button.
+  const locatePrecise = async () => {
+    if (isLocating || !navigator.geolocation) return;
+    setIsLocating(true);
+    try {
+      const coords = await requestPrecisePosition();
+      const data = await fetchOpenMeteo(coords);
+      writeCache(data);
+      setWeather(data);
+    } catch {
+      // user denied or timed out — keep the IP-based weather as-is
+    } finally {
+      setIsLocating(false);
+    }
+  };
+
+  return { weather, isLoading, isLocating, locatePrecise };
 }

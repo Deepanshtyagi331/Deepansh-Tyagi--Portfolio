@@ -16,6 +16,7 @@ import {
   FaCloudRain,
   FaSnowflake,
   FaBolt,
+  FaLocationArrow,
 } from 'react-icons/fa';
 import HeroSkyCelestial from './HeroSkyCelestial';
 import HeroWeatherEffects from './HeroWeatherEffects';
@@ -51,7 +52,7 @@ const WEATHER_META = {
 export default function HeroSection() {
   const [introOpen, setIntroOpen] = useState(false);
   const { phase, greeting, localTime, timeZone, timeOfDay } = useTimeGreeting();
-  const { weather } = useVisitorWeather();
+  const { weather, isLocating, locatePrecise } = useVisitorWeather();
   const weatherDim = WEATHER_DIM[weather?.condition] ?? 1;
 
   const backdropStyle = {
@@ -117,7 +118,7 @@ export default function HeroSection() {
               ? `Live weather in ${weather.city}`
               : 'Live weather for your location'
           }
-          className="absolute left-5 sm:left-8 lg:left-12 top-24 sm:top-28 z-10 pointer-events-auto"
+          className="absolute left-5 sm:left-8 lg:left-12 top-24 sm:top-28 z-10 pointer-events-auto flex items-center gap-2.5"
         >
           {(() => {
             const { label, Icon } = WEATHER_META[weather.condition] || WEATHER_META.partly;
@@ -141,6 +142,23 @@ export default function HeroSection() {
               </div>
             );
           })()}
+
+          {/* Opt-in precise GPS — shown until visitor grants location access */}
+          {weather.source !== 'gps' && typeof navigator !== 'undefined' && navigator.geolocation && (
+            <button
+              type="button"
+              onClick={locatePrecise}
+              disabled={isLocating}
+              title="Use my precise location"
+              aria-label="Use my precise location"
+              className="text-white/60 hover:text-white transition-colors disabled:opacity-50"
+              style={{ textShadow: '0 1px 10px rgba(10, 10, 20, 0.8)' }}
+            >
+              <FaLocationArrow
+                className={`text-sm ${isLocating ? 'animate-spin' : ''}`}
+              />
+            </button>
+          )}
         </motion.div>
       )}
 
