@@ -119,7 +119,7 @@ export default function HeroSection() {
               ? `Live weather in ${weather.city}`
               : 'Live weather for your location'
           }
-          className="absolute left-5 sm:left-8 lg:left-12 top-24 sm:top-28 z-10 pointer-events-auto flex items-center gap-2.5"
+          className="relative top-0 left-0 z-10 mx-5 mt-2 pointer-events-auto flex items-center gap-2.5 sm:absolute sm:top-28 sm:left-8 sm:mx-0 sm:mt-0 lg:left-12"
         >
           {(() => {
             const { label, Icon } = WEATHER_META[weather.condition] || WEATHER_META.partly;
