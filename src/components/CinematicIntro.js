@@ -175,8 +175,8 @@ const CinematicIntro = ({ onHandoff, onComplete }) => {
     >
       {/* Video — object-contain preserves the full 16:9 frame on every screen */}
       <motion.div
-        animate={transitioning ? { scale: 0.6, opacity: 0, filter: 'blur(5px)' } : { scale: 1, opacity: 1, filter: 'blur(0px)' }}
-        transition={{ duration: 0.9, ease: [0.4, 0, 0.2, 1] }}
+        animate={transitioning ? { scale: 1.08, opacity: 0, filter: 'blur(12px)' } : { scale: 1, opacity: 1, filter: 'blur(0px)' }}
+        transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1] }}
         className="absolute inset-0 flex items-center justify-center"
       >
         <video
@@ -191,6 +191,13 @@ const CinematicIntro = ({ onHandoff, onComplete }) => {
           onError={() => finish(0)}
           onTimeUpdate={handleTimeUpdate}
           aria-label="Portfolio introduction video"
+        />
+        {/* Fade the last frame into the dark backdrop so the portal
+            transition starts from a clean, blended image */}
+        <motion.div
+          animate={{ opacity: transitioning ? 1 : 0 }}
+          transition={{ duration: 0.55, ease: 'easeOut' }}
+          className="absolute inset-0 bg-[#05050A] pointer-events-none"
         />
       </motion.div>
 
