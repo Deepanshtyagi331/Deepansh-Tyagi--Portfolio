@@ -9,16 +9,50 @@ import {
   FaLinkedinIn,
   FaGithub,
   FaEnvelope,
+  FaSun,
+  FaCloudSun,
+  FaCloud,
+  FaSmog,
+  FaCloudRain,
+  FaSnowflake,
+  FaBolt,
 } from 'react-icons/fa';
 import HeroSkyCelestial from './HeroSkyCelestial';
+import HeroWeatherEffects from './HeroWeatherEffects';
 import { PERSONAL_INFO } from '../../data/portfolioData';
 import { useTimeGreeting } from '../../utils/timeGreeting';
+import { useVisitorWeather } from '../../hooks/useVisitorWeather';
 
 const HERO_STACK = ['React', 'Next.js', 'TypeScript', 'Node.js', 'Python', 'AI / ML'];
+
+// How much the sun/moon should be dimmed per weather condition (cloud cover)
+const WEATHER_DIM = {
+  clear: 1,
+  partly: 0.7,
+  overcast: 0.3,
+  fog: 0.4,
+  drizzle: 0.3,
+  rain: 0.18,
+  snow: 0.25,
+  thunder: 0.12,
+};
+
+const WEATHER_META = {
+  clear: { label: 'Clear Sky', Icon: FaSun },
+  partly: { label: 'Partly Cloudy', Icon: FaCloudSun },
+  overcast: { label: 'Overcast', Icon: FaCloud },
+  fog: { label: 'Foggy', Icon: FaSmog },
+  drizzle: { label: 'Drizzle', Icon: FaCloudRain },
+  rain: { label: 'Rainy', Icon: FaCloudRain },
+  snow: { label: 'Snow', Icon: FaSnowflake },
+  thunder: { label: 'Thunderstorm', Icon: FaBolt },
+};
 
 export default function HeroSection() {
   const [introOpen, setIntroOpen] = useState(false);
   const { phase, greeting, localTime, timeZone, timeOfDay } = useTimeGreeting();
+  const { weather } = useVisitorWeather();
+  const weatherDim = WEATHER_DIM[weather?.condition] ?? 1;
 
   const backdropStyle = {
     morning: {
@@ -57,7 +91,10 @@ export default function HeroSection() {
         />
 
         {/* Real-Time Sun (Morning/Afternoon/Evening) or Moon (Night) */}
-        <HeroSkyCelestial phase={phase} time={timeOfDay} />
+        <HeroSkyCelestial phase={phase} time={timeOfDay} weatherDim={weatherDim} />
+
+        {/* Live Visitor-Location Weather Effects (rain, snow, fog, clouds, lightning) */}
+        <HeroWeatherEffects weather={weather} phase={phase} />
 
         {/* Minimal Left-Edge Readability Gradient so Mountain Landscape Shines Through */}
         <div
@@ -68,6 +105,44 @@ export default function HeroSection() {
           }}
         />
       </div>
+
+      {/* Live Visitor-Location Weather — transparent, pinned to left corner */}
+      {weather?.condition && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.4 }}
+          title={
+            weather.city
+              ? `Live weather in ${weather.city}`
+              : 'Live weather for your location'
+          }
+          className="absolute left-5 sm:left-8 lg:left-12 top-24 sm:top-28 z-10 pointer-events-auto"
+        >
+          {(() => {
+            const { label, Icon } = WEATHER_META[weather.condition] || WEATHER_META.partly;
+            return (
+              <div
+                className="inline-flex flex-wrap items-center gap-2 text-xs sm:text-sm font-medium text-white/90 tracking-wide"
+                style={{ textShadow: '0 1px 10px rgba(10, 10, 20, 0.8)' }}
+              >
+                <Icon className="text-[#7DD3FC] text-base sm:text-lg" />
+                {weather.temperature != null && (
+                  <span className="font-semibold">{Math.round(weather.temperature)}°C</span>
+                )}
+                <span className="text-white/50">&bull;</span>
+                <span>{label}</span>
+                {weather.city && (
+                  <>
+                    <span className="text-white/50">&bull;</span>
+                    <span className="text-white/70">{weather.city}</span>
+                  </>
+                )}
+              </div>
+            );
+          })()}
+        </motion.div>
+      )}
 
       {/* Main Hero Content */}
       <div className="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 lg:px-12 my-auto py-2">

@@ -81,7 +81,7 @@ const MOON_GRADIENTS = {
     'radial-gradient(ellipse at 82% 72%, rgba(226, 232, 255, 0.52) 0%, rgba(165, 180, 252, 0.28) 46%, rgba(16, 16, 27, 0.25) 100%)',
 };
 
-export default function HeroSkyCelestial({ phase, time }) {
+export default function HeroSkyCelestial({ phase, time, weatherDim = 1 }) {
   const fallbackNow = new Date();
   const t =
     typeof time === 'number' ? time : fallbackNow.getHours() + fallbackNow.getMinutes() / 60;
@@ -103,11 +103,11 @@ export default function HeroSkyCelestial({ phase, time }) {
   // Continuous position: top 46% (horizon, half-hidden) -> 13% (peak altitude).
   const sunTop = 46 - 33 * sunLift;
   const sunRight = 5 + 10 * sunLift;
-  const sunOpacity = Math.min(1, sunLift * 5);
+  const sunOpacity = Math.min(1, sunLift * 5) * weatherDim;
   const sunHorizon = horizonFactor(sunTop);
 
   const moonTop = 46 - 33 * moonLift;
-  const moonOpacity = Math.min(1, moonLift * 5);
+  const moonOpacity = Math.min(1, moonLift * 5) * weatherDim;
   const moonHorizon = horizonFactor(moonTop);
 
   return (
@@ -168,7 +168,7 @@ export default function HeroSkyCelestial({ phase, time }) {
       {/* Moonlight mountain sheen (only once the sun is down) */}
       {showMoon && !showSun && (
         <motion.div
-          animate={{ opacity: Math.min(1, moonLift * 1.6) }}
+          animate={{ opacity: Math.min(1, moonLift * 1.6) * weatherDim }}
           transition={{ duration: 1.5, ease: 'easeInOut' }}
           className="absolute inset-0"
         >

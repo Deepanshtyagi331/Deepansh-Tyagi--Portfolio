@@ -91,6 +91,21 @@ html.dark body {
   }
 }
 
+@keyframes weatherCloudDrift {
+  from {
+    transform: translateX(-45vw);
+  }
+  to {
+    transform: translateX(135vw);
+  }
+}
+
+.weather-cloud {
+  animation-name: weatherCloudDrift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
 .animate-float-slow {
   animation: floatSlow 6s ease-in-out infinite;
 }
@@ -116,7 +131,8 @@ html.dark body {
   .animate-float-slow,
   .animate-orbit-cw,
   .animate-orbit-ccw,
-  .animate-marquee-rtl {
+  .animate-marquee-rtl,
+  .weather-cloud {
     animation: none;
   }
   .liquid-glass,
